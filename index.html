@@ -707,18 +707,20 @@
     : null;
 
   async function load(key, seed){
-    if(!sb){ return seed; } // Supabase ikke sat op endnu — brug seed-data
+    if(!sb){ console.warn('Supabase er ikke konfigureret — bruger seed-data for', key); return seed; }
     try{
       const { data, error } = await sb.from('aarshjul_storage').select('value').eq('key', key).maybeSingle();
-      if(error || !data || !data.value) return seed;
+      if(error){ console.error('Supabase load-fejl for', key, error); return seed; }
+      if(!data || !data.value) return seed;
       return JSON.parse(data.value);
-    }catch(e){ return seed; }
+    }catch(e){ console.error('Supabase load-exception for', key, e); return seed; }
   }
   async function save(key, val){
-    if(!sb) return; // Supabase ikke sat op endnu — kan ikke gemme
+    if(!sb){ console.warn('Supabase er ikke konfigureret — kan ikke gemme', key); return; }
     try{
-      await sb.from('aarshjul_storage').upsert({ key, value: JSON.stringify(val) });
-    }catch(e){ /* best effort */ }
+      const { error } = await sb.from('aarshjul_storage').upsert({ key, value: JSON.stringify(val) });
+      if(error) console.error('Supabase save-fejl for', key, error);
+    }catch(e){ console.error('Supabase save-exception for', key, e); }
   }
 
   async function init(){
