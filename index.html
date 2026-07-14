@@ -6,6 +6,7 @@
 <title>Årshjulet – Dansk & Tema</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <style>
   :root{
     --paper:#F4EFDF;
@@ -696,14 +697,28 @@
 
   let state = { dansk:null, tema:null, links:null, ture:null, active:'oversigt' };
 
+  // ===== SUPABASE OPSÆTNING =====
+  // Udfyld de to linjer herunder med dine egne værdier fra Supabase
+  // (Project Settings → API → "Project URL" og "anon public" key).
+  const SUPABASE_URL = 'https://igfdsqznnzhadjdyvwxq.supabase.co';
+  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlnZmRzcXpubnpoYWRqZHl2d3hxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQwMjExNjYsImV4cCI6MjA5OTU5NzE2Nn0.bEtVHl9KDcDSkn5PMAZHUtFuf99Gzo7bazjksnixX1M';
+  const sb = (window.supabase && SUPABASE_URL.startsWith('http'))
+    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+    : null;
+
   async function load(key, seed){
+    if(!sb){ return seed; } // Supabase ikke sat op endnu — brug seed-data
     try{
-      const res = await window.storage.get(key, false);
-      return res && res.value ? JSON.parse(res.value) : seed;
+      const { data, error } = await sb.from('aarshjul_storage').select('value').eq('key', key).maybeSingle();
+      if(error || !data || !data.value) return seed;
+      return JSON.parse(data.value);
     }catch(e){ return seed; }
   }
   async function save(key, val){
-    try{ await window.storage.set(key, JSON.stringify(val), false); }catch(e){ /* best effort */ }
+    if(!sb) return; // Supabase ikke sat op endnu — kan ikke gemme
+    try{
+      await sb.from('aarshjul_storage').upsert({ key, value: JSON.stringify(val) });
+    }catch(e){ /* best effort */ }
   }
 
   async function init(){
