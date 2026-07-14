@@ -4,6 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Årshjulet – Dansk & Tema</title>
+<meta name="theme-color" content="#B7423E">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Årshjulet">
+<link rel="icon" id="favicon-link" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23B7423E'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='white' font-family='Georgia,serif'%3EÅ%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23B7423E'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='white' font-family='Georgia,serif'%3EÅ%3C/text%3E%3C/svg%3E">
+<link rel="manifest" id="manifest-link">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -437,6 +445,50 @@
     .app{padding:18px 14px 40px;}
     .page{padding:22px 16px 26px 16px;}
     .hero h1{font-size:1.5rem;}
+  }  /* toast notifications */
+  .toast-stack{
+    position:fixed; bottom:20px; left:50%; transform:translateX(-50%); z-index:300;
+    display:flex; flex-direction:column; gap:8px; align-items:center; max-width:90vw;
+  }
+  .toast{
+    background:var(--ink); color:var(--paper-card); padding:10px 16px; border-radius:8px;
+    font-family:'Public Sans',sans-serif; font-size:0.85rem; box-shadow:var(--shadow);
+    display:flex; align-items:center; gap:12px; animation:toast-in .2s ease; white-space:nowrap;
+  }
+  .toast.error{background:#7A2A25;}
+  .toast button{
+    background:rgba(255,255,255,0.15); border:none; color:inherit; cursor:pointer;
+    font:inherit; font-weight:600; padding:3px 9px; border-radius:5px; white-space:nowrap;
+  }
+  .toast button:hover{background:rgba(255,255,255,0.28);}
+  @keyframes toast-in{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);}}
+
+  /* search field (Dansk tab) */
+  .plan-search{
+    width:100%; max-width:320px; font-family:inherit; font-size:0.85rem; padding:9px 12px;
+    border-radius:7px; border:1px solid rgba(35,44,61,0.2); background:var(--paper-card);
+    margin-bottom:14px;
+  }
+  .plan-search:focus{outline:1.5px solid var(--gold);}
+  tr.row-hidden{display:none;}
+
+  /* backup / print buttons in header */
+  .hero-btn{
+    font-family:'Public Sans',sans-serif; font-weight:600; font-size:0.82rem;
+    padding:9px 13px; border-radius:8px; border:1.5px solid rgba(35,44,61,0.2);
+    background:var(--paper-card); color:var(--ink); cursor:pointer;
+  }
+  .hero-btn:hover{border-color:var(--ink);}
+
+  @media print{
+    .spine, .tabs, .hero-right, .toast-stack, .toolbar, .add-link-form,
+    .ture-dropdown, button, .row-del, .link-del, .ture-item-del{ display:none !important; }
+    body{background:#fff;}
+    .page{box-shadow:none; background:#fff; padding:0;}
+    .month-body, .material-grid, .fag-section .material-grid{ display:block !important; }
+    .fag-section.open .material-grid, .month-card.open .month-body{ display:block !important; }
+    .day-cell .ev{ -webkit-line-clamp:unset; }
+    a{ color:#000; text-decoration:underline; }
   }
 </style>
 </head>
@@ -456,14 +508,34 @@
         <button class="ture-admin-btn" id="ture-admin-toggle" type="button" title="Administrér ture">⚙</button>
         <div class="ture-panel" id="ture-panel"></div>
       </div>
+      <button class="hero-btn" id="backup-btn" type="button" title="Download alle data som fil">⬇ Backup</button>
+      <button class="hero-btn" id="print-btn" type="button" title="Udskriftsvenlig visning">🖶 Udskriv</button>
     </div>
   </div>
   <nav class="tabs" id="tabs"></nav>
   <main class="page" id="content"></main>
 </div>
+<div class="toast-stack" id="toast-stack"></div>
 
 <script>
 (function(){
+  // installérbar app: byg manifest.json i hukommelsen og peg link-tagget på den
+  (function setupManifest(){
+    const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23B7423E'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='white' font-family='Georgia,serif'%3E%C3%85%3C/text%3E%3C/svg%3E";
+    const manifest = {
+      name: "Årshjulet – Dansk & Tema",
+      short_name: "Årshjulet",
+      start_url: ".",
+      display: "standalone",
+      background_color: "#F4EFDF",
+      theme_color: "#B7423E",
+      icons: [{ src: iconSvg, sizes: "any", type: "image/svg+xml" }]
+    };
+    const blob = new Blob([JSON.stringify(manifest)], {type:'application/manifest+json'});
+    const link = document.getElementById('manifest-link');
+    if(link) link.href = URL.createObjectURL(blob);
+  })();
+
   const STORE = { dansk:'aarshjul-dansk-v3', tema:'aarshjul-tema-v1', links:'aarshjul-links-v1', ideer:'aarshjul-ideer-v1', ture:'aarshjul-ture-v1' };
   const KOMP_DANSK = ['Læsning','Fremstilling','Fortolkning','Kommunikation'];
 
@@ -706,6 +778,25 @@
     ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
     : null;
 
+  // ----- toasts -----
+  function showToast(msg, opts={}){
+    const stack = document.getElementById('toast-stack');
+    if(!stack) return;
+    const el = document.createElement('div');
+    el.className = 'toast' + (opts.error ? ' error' : '');
+    el.textContent = msg;
+    if(opts.actionLabel && opts.onAction){
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = opts.actionLabel;
+      btn.addEventListener('click', ()=>{ opts.onAction(); el.remove(); });
+      el.appendChild(btn);
+    }
+    stack.appendChild(el);
+    setTimeout(()=>{ el.remove(); }, opts.duration || (opts.actionLabel ? 5000 : 2200));
+  }
+
+  // ----- load / save -----
   async function load(key, seed){
     if(!sb){ console.warn('Supabase er ikke konfigureret — bruger seed-data for', key); return seed; }
     try{
@@ -715,12 +806,49 @@
       return JSON.parse(data.value);
     }catch(e){ console.error('Supabase load-exception for', key, e); return seed; }
   }
-  async function save(key, val){
-    if(!sb){ console.warn('Supabase er ikke konfigureret — kan ikke gemme', key); return; }
+  async function save(key, val, opts={}){
+    if(!sb){
+      if(!opts.silent) showToast('Kan ikke gemme — Supabase er ikke sat op.', {error:true});
+      return false;
+    }
     try{
       const { error } = await sb.from('aarshjul_storage').upsert({ key, value: JSON.stringify(val) });
-      if(error) console.error('Supabase save-fejl for', key, error);
-    }catch(e){ console.error('Supabase save-exception for', key, e); }
+      if(error){
+        console.error('Supabase save-fejl for', key, error);
+        if(!opts.silent) showToast('Kunne ikke gemme ændringen.', {error:true});
+        return false;
+      }
+      if(!opts.silent) showToast('Gemt ✓');
+      return true;
+    }catch(e){
+      console.error('Supabase save-exception for', key, e);
+      if(!opts.silent) showToast('Kunne ikke gemme ændringen.', {error:true});
+      return false;
+    }
+  }
+
+  // debounced save: coalesces rapid edits (fx flere feltændringer i træk) into ét gem-kald
+  const saveTimers = {};
+  function queueSave(key, val, opts={}){
+    clearTimeout(saveTimers[key]);
+    saveTimers[key] = setTimeout(()=>{ save(key, val, opts); }, 500);
+  }
+
+  // ----- realtime: hold flere enheder/faner opdateret -----
+  const KEY_TO_SLOT = {};
+  function setupRealtime(){
+    if(!sb) return;
+    Object.keys(STORE).forEach(slot=>{ KEY_TO_SLOT[STORE[slot]] = slot; });
+    sb.channel('aarshjul-storage-changes')
+      .on('postgres_changes', { event:'*', schema:'public', table:'aarshjul_storage' }, async payload=>{
+        const key = (payload.new && payload.new.key) || (payload.old && payload.old.key);
+        const slot = KEY_TO_SLOT[key];
+        if(!slot) return;
+        const fresh = await load(key, state[slot]);
+        state[slot] = fresh;
+        render();
+      })
+      .subscribe();
   }
 
   async function init(){
@@ -731,6 +859,32 @@
     renderTabs();
     render();
     initTureDropdown();
+    setupRealtime();
+    initHeaderButtons();
+  }
+
+  function initHeaderButtons(){
+    const backupBtn = document.getElementById('backup-btn');
+    if(backupBtn) backupBtn.addEventListener('click', downloadBackup);
+    const printBtn = document.getElementById('print-btn');
+    if(printBtn) printBtn.addEventListener('click', ()=>window.print());
+  }
+
+  function downloadBackup(){
+    const payload = {
+      exporteret: new Date().toISOString(),
+      dansk: state.dansk, tema: state.tema, links: state.links, ture: state.ture
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'aarshjul-backup-' + new Date().toISOString().slice(0,10) + '.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showToast('Backup downloadet ✓');
   }
 
   function initTureDropdown(){
@@ -761,9 +915,19 @@
       e.stopPropagation();
       const delId = e.target.dataset.delTur;
       if(delId){
+        const idx = state.ture.findIndex(t=>t.id===delId);
+        const removed = state.ture[idx];
         state.ture = state.ture.filter(t=>t.id!==delId);
-        save(STORE.ture, state.ture);
+        queueSave(STORE.ture, state.ture, {silent:true});
         refreshPanel();
+        showToast('Tur slettet', {
+          actionLabel:'Fortryd',
+          onAction: ()=>{
+            state.ture.splice(idx, 0, removed);
+            queueSave(STORE.ture, state.ture, {silent:true});
+            refreshPanel();
+          }
+        });
       }
     });
     panel.addEventListener('submit', e=>{
@@ -778,7 +942,7 @@
         forloeb: fd.get('forloeb') || null,
         tekst: fd.get('tekst') || ''
       });
-      save(STORE.ture, state.ture);
+      queueSave(STORE.ture, state.ture);
       refreshPanel();
     });
     document.addEventListener('click', e=>{
@@ -1010,6 +1174,7 @@
       : '';
     return `
       <p class="section-intro">Årsplan for <strong>${label}</strong>. Klik i felterne for at redigere — alt gemmes automatisk.${kompList?' Kompetenceområde-feltet følger Fælles Måls fire områder for dansk.':' Angiv selv, hvilke fag og Fælles Mål temaet spiller sammen med.'}</p>
+      <input type="text" class="plan-search" id="plan-search-${fagKey}" placeholder="Søg efter uge, emne eller indhold …">
       <table>
         <thead><tr>
           <th style="width:60px;">Uge</th><th style="width:70px;">Periode</th><th style="width:22%;">Emne</th>
@@ -1276,24 +1441,46 @@
           const row = state[fagKey].find(r=>r.id===id);
           const field = e.target.dataset.field;
           if(!field) return;
-          row[field] = field==='uge' ? (parseInt(e.target.value)||0) : e.target.value;
-          save(STORE[fagKey], state[fagKey]);
+          row[field] = e.target.value;
+          queueSave(STORE[fagKey], state[fagKey]);
         });
         tbody.addEventListener('click', e=>{
           const delId = e.target.dataset.del;
           if(delId){
+            const idx = state[fagKey].findIndex(r=>r.id===delId);
+            const removed = state[fagKey][idx];
             state[fagKey] = state[fagKey].filter(r=>r.id!==delId);
-            save(STORE[fagKey], state[fagKey]);
+            queueSave(STORE[fagKey], state[fagKey], {silent:true});
             render();
+            showToast('Uge slettet', {
+              actionLabel:'Fortryd',
+              onAction: ()=>{
+                state[fagKey].splice(idx, 0, removed);
+                queueSave(STORE[fagKey], state[fagKey], {silent:true});
+                render();
+              }
+            });
           }
         });
       }
       const addBtn = document.getElementById('add-row-'+fagKey);
       if(addBtn) addBtn.addEventListener('click', ()=>{
         state[fagKey].push({id:uid(), uge:'', periode:'', emne:'', indhold:'', maal: fagKey==='dansk'?KOMP_DANSK[0]:''});
-        save(STORE[fagKey], state[fagKey]);
+        queueSave(STORE[fagKey], state[fagKey]);
         render();
       });
+      const searchInput = document.getElementById('plan-search-'+fagKey);
+      if(searchInput){
+        searchInput.addEventListener('input', ()=>{
+          const q = searchInput.value.trim().toLowerCase();
+          const tbodyEl = document.getElementById('tbody-'+fagKey);
+          if(!tbodyEl) return;
+          tbodyEl.querySelectorAll('tr').forEach(tr=>{
+            const hit = !q || tr.textContent.toLowerCase().includes(q);
+            tr.classList.toggle('row-hidden', !hit);
+          });
+        });
+      }
     });
   }
 
