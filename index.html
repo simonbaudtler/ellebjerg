@@ -441,11 +441,44 @@
   .sticky-note .loose .fnavn{font-weight:600; font-style:normal;}
   .empty{color:var(--ink-soft); font-style:italic; font-size:0.9rem; padding:14px 0;}
   .error-msg{background:#F4DCDA; color:#7A2A25; padding:10px 14px; border-radius:7px; font-size:0.85rem; margin-top:10px;}
+  .bottom-nav{ display:none; }
+
   @media (max-width:640px){
-    .app{padding:18px 14px 40px;}
+    .app{padding:18px 14px 90px;}
     .page{padding:22px 16px 26px 16px;}
     .hero h1{font-size:1.5rem;}
-  }  /* toast notifications */
+    .tabs{ display:none; }
+    .bottom-nav{
+      display:flex; position:fixed; left:0; right:0; bottom:0; z-index:250;
+      background:var(--paper-card); border-top:1px solid rgba(35,44,61,0.12);
+      box-shadow:0 -4px 14px rgba(35,44,61,0.12);
+      padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+    }
+    .bnav-item{
+      flex:1; display:flex; flex-direction:column; align-items:center; gap:2px;
+      background:none; border:none; font-family:'Public Sans',sans-serif; font-size:0.62rem;
+      color:var(--ink-soft); padding:6px 2px; border-radius:8px; font-weight:600;
+    }
+    .bnav-item.active{ color:var(--dansk); background:var(--dansk-soft); }
+    .bnav-icon{ font-size:1.15rem; line-height:1; }
+    .toast-stack{ bottom:76px; }
+
+    /* tabeller (Dansk/Tema-planer) bliver til stablede kort på mobil i stedet for et bredt, klemt skema */
+    table, thead, tbody, th, td, tr{ display:block; width:100%; }
+    table thead{ display:none; }
+    table tr{
+      background:var(--paper); border-radius:10px; padding:10px 12px; margin-bottom:12px;
+      border:1px solid rgba(35,44,61,0.08);
+    }
+    table td{ border-bottom:none; padding:6px 0; }
+    table td:before{
+      content: attr(data-label); display:block; font-family:'Space Mono',monospace;
+      font-size:0.62rem; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink-soft); margin-bottom:2px;
+    }
+    table td:last-child{ display:flex; justify-content:flex-end; }
+    .uge-badge{ width:auto !important; }
+  }
+
   .toast-stack{
     position:fixed; bottom:20px; left:50%; transform:translateX(-50%); z-index:300;
     display:flex; flex-direction:column; gap:8px; align-items:center; max-width:90vw;
@@ -481,7 +514,7 @@
   .hero-btn:hover{border-color:var(--ink);}
 
   @media print{
-    .spine, .tabs, .hero-right, .toast-stack, .toolbar, .add-link-form,
+    .spine, .tabs, .bottom-nav, .hero-right, .toast-stack, .toolbar, .add-link-form,
     .ture-dropdown, button, .row-del, .link-del, .ture-item-del{ display:none !important; }
     body{background:#fff;}
     .page{box-shadow:none; background:#fff; padding:0;}
@@ -513,6 +546,7 @@
     </div>
   </div>
   <nav class="tabs" id="tabs"></nav>
+  <nav class="bottom-nav" id="bottom-nav"></nav>
   <main class="page" id="content"></main>
 </div>
 <div class="toast-stack" id="toast-stack"></div>
@@ -852,6 +886,9 @@
   }
 
   async function init(){
+    const hashTab = location.hash.replace('#','');
+    if(TABS.some(t=>t[0]===hashTab)) state.active = hashTab;
+    history.replaceState({tab:state.active}, '', '#'+state.active);
     state.dansk = await load(STORE.dansk, seedDansk);
     state.tema  = await load(STORE.tema, seedTema);
     state.links = await load(STORE.links, seedLinks);
@@ -955,22 +992,62 @@
     });
   }
 
-  function goToTab(id){
+  const TABS = [
+    ['oversigt','Oversigt','🏠'], ['dansk','Dansk','📖'], ['tema','Tema','🧩'], ['links','Links','🔗'], ['ideer','Temaidéer','💡']
+  ];
+
+  function goToTab(id, opts={}){
     state.active = id;
     renderTabs();
     render();
+    if(!opts.skipHistory){
+      history.pushState({tab:id}, '', '#'+id);
+    }
   }
 
+  window.addEventListener('popstate', e=>{
+    const tab = (e.state && e.state.tab) || 'oversigt';
+    if(!TABS.some(t=>t[0]===tab)) return;
+    state.active = tab;
+    renderTabs();
+    render();
+  });
+
+  // kant-swipe-tilbage: swipe fra venstre skærmkant mod højre navigerer til forrige fane,
+  // ligesom den indbyggede "swipe fra kanten"-tilbage-gestus på mobil.
+  (function setupEdgeSwipeBack(){
+    let startX=null, startY=null, startT=0;
+    const EDGE=24, MIN_DX=60, MAX_DY=60, MAX_MS=600;
+    document.addEventListener('touchstart', e=>{
+      const t = e.touches[0];
+      if(t.clientX <= EDGE){ startX=t.clientX; startY=t.clientY; startT=Date.now(); }
+      else { startX=null; }
+    }, {passive:true});
+    document.addEventListener('touchend', e=>{
+      if(startX===null) return;
+      const t = e.changedTouches[0];
+      const dx = t.clientX - startX, dy = Math.abs(t.clientY - startY), dt = Date.now() - startT;
+      if(dx > MIN_DX && dy < MAX_DY && dt < MAX_MS) history.back();
+      startX=null;
+    }, {passive:true});
+  })();
+
   function renderTabs(){
-    const tabs = [
-      ['oversigt','Oversigt'], ['dansk','Dansk'], ['tema','Tema'], ['links','Links'], ['ideer','Temaidéer']
-    ];
-    document.getElementById('tabs').innerHTML = tabs.map(([id,label]) =>
+    document.getElementById('tabs').innerHTML = TABS.map(([id,label]) =>
       `<button class="tab${state.active===id?' active':''}" data-tab="${id}">${label}</button>`
     ).join('');
     document.querySelectorAll('.tab').forEach(btn=>{
       btn.addEventListener('click', ()=>goToTab(btn.dataset.tab));
     });
+    const bottomNav = document.getElementById('bottom-nav');
+    if(bottomNav){
+      bottomNav.innerHTML = TABS.map(([id,label,icon]) =>
+        `<button class="bnav-item${state.active===id?' active':''}" data-tab="${id}"><span class="bnav-icon">${icon}</span>${label}</button>`
+      ).join('');
+      bottomNav.querySelectorAll('.bnav-item').forEach(btn=>{
+        btn.addEventListener('click', ()=>goToTab(btn.dataset.tab));
+      });
+    }
   }
 
   function esc(s){ return String(s??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
@@ -1156,13 +1233,14 @@
     const maalField = kompList
       ? `<select data-field="maal">${kompList.map(k=>`<option ${r.maal===k?'selected':''}>${k}</option>`).join('')}</select>`
       : `<input type="text" data-field="maal" value="${esc(r.maal)}" placeholder="Fag + Fælles Mål-kobling">`;
+    const maalLabel = kompList ? 'Kompetenceområde' : 'Fag / Fælles Mål';
     return `
       <tr data-id="${r.id}">
-        <td><input type="text" class="uge-badge" data-field="uge" value="${esc(r.uge)}" style="width:52px;text-align:center;"></td>
-        <td><input type="text" data-field="periode" value="${esc(r.periode)}" placeholder="fx Aug" style="width:60px;"></td>
-        <td><input type="text" data-field="emne" value="${esc(r.emne)}" placeholder="Emne / overskrift"></td>
-        <td><textarea data-field="indhold" rows="2" placeholder="Indhold og aktiviteter">${esc(r.indhold)}</textarea></td>
-        <td>${maalField}</td>
+        <td data-label="Uge"><input type="text" class="uge-badge" data-field="uge" value="${esc(r.uge)}" style="width:52px;text-align:center;"></td>
+        <td data-label="Periode"><input type="text" data-field="periode" value="${esc(r.periode)}" placeholder="fx Aug" style="width:60px;"></td>
+        <td data-label="Emne"><input type="text" data-field="emne" value="${esc(r.emne)}" placeholder="Emne / overskrift"></td>
+        <td data-label="Indhold"><textarea data-field="indhold" rows="2" placeholder="Indhold og aktiviteter">${esc(r.indhold)}</textarea></td>
+        <td data-label="${esc(maalLabel)}">${maalField}</td>
         <td><button class="row-del" data-del="${r.id}" title="Slet uge">✕</button></td>
       </tr>`;
   }
