@@ -27,10 +27,10 @@
     --dansk-soft:#F1DAD6;
     --tema:#2C567F;
     --tema-soft:#D9E4EC;
-    --gold:#A9791F;
-    --gold-soft:#EFE1BE;
-    --green:#3E6650;
-    --green-soft:#DCE6D9;
+    --gold:#2E5C3A;
+    --gold-soft:#D8E5D2;
+    --green:#1F4D2E;
+    --green-soft:#CFE0CF;
     --plum:#6B4A7A;
     --plum-soft:#E6DCEA;
     --shadow: 0 6px 16px rgba(35,44,61,0.14);
@@ -38,7 +38,13 @@
   *{box-sizing:border-box;}
   body{
     margin:0;
-    background:#DED6BE;
+    background:#D7E0C9;
+    background-image:
+      radial-gradient(ellipse at 88% 92%, rgba(46,92,58,0.10) 0%, transparent 45%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='%232E5C3A' fill-opacity='0.07'%3E%3Cpath d='M130 60c-18 0-32 14-32 32 0 12 7 22 17 27-10 5-17 15-17 27 0 18 14 32 32 32s32-14 32-32c0-12-7-22-17-27 10-5 17-15 17-27 0-18-14-32-32-32zm-38 62c-18 0-32 14-32 32s14 32 32 32c12 0 22-7 27-17 5 10 15 17 27 17 18 0 32-14 32-32s-14-32-32-32c-12 0-22 7-27 17-5-10-15-17-27-17z'/%3E%3Crect x='126' y='150' width='8' height='46' rx='3'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: no-repeat, repeat;
+    background-position: right bottom, 0 0;
+    background-size: 640px, 260px;
     font-family:'Public Sans', sans-serif;
     color:var(--ink);
     display:flex;
@@ -48,17 +54,11 @@
   .spine{
     width:34px;
     flex-shrink:0;
-    background:linear-gradient(180deg,#C9BF9E,#DED6BE 6%,#DED6BE 94%,#C9BF9E);
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    padding:28px 0;
-    gap:22px;
-  }
-  .spine .hole{
-    width:14px;height:14px;border-radius:50%;
-    background:#DED6BE;
-    box-shadow: inset 0 2px 4px rgba(0,0,0,0.35), 0 1px 0 rgba(255,255,255,0.4);
+    background-color:#2E5C3A;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill='white'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Ccircle cx='8' cy='12' r='4'/%3E%3Ccircle cx='16' cy='12' r='4'/%3E%3Crect x='11' y='14' width='2' height='7' rx='1'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat:repeat-y;
+    background-position:center top;
+    background-size:24px 30px;
   }
   .app{flex:1; padding: 28px 32px 60px; max-width:1040px;}
   h1,h2,h3{font-family:'Fraunces', serif; font-weight:600; margin:0;}
@@ -66,7 +66,17 @@
     display:flex; align-items:baseline; justify-content:space-between; gap:20px;
     margin-bottom:18px; flex-wrap:wrap;
   }
-  .hero h1{font-size:2.1rem; color:var(--ink); letter-spacing:-0.01em;}
+  .hero h1{
+    font-size:2.35rem; font-weight:600; color:var(--ink); letter-spacing:-0.01em;
+    font-variant-ligatures:common-ligatures;
+  }
+  .app-footer{ text-align:center; padding:28px 0 10px; }
+  .footer-link{
+    background:none; border:none; cursor:pointer; font-family:'Public Sans',sans-serif;
+    font-size:0.76rem; color:var(--ink-soft); text-decoration:underline; text-underline-offset:3px;
+    opacity:0.7; padding:6px 10px;
+  }
+  .footer-link:hover{ opacity:1; color:var(--ink); }
   .hero .stamp{
     font-family:'Space Mono', monospace; font-size:0.72rem; text-transform:uppercase;
     letter-spacing:0.08em; color:var(--gold); border:1.5px solid var(--gold);
@@ -131,7 +141,7 @@
     .ture-panel{position:fixed; top:auto; bottom:0; left:0; right:0; width:auto; max-width:none; max-height:75vh; border-radius:14px 14px 0 0;}
   }
   /* folder tabs */
-  .tabs{display:flex; gap:6px; margin-bottom:0; padding-left:6px;}
+  .tabs{display:flex; gap:6px; margin-bottom:0; padding-left:6px; flex-wrap:wrap;}
   .tab{
     font-family:'Public Sans', sans-serif; font-weight:600; font-size:0.9rem;
     padding:11px 18px 9px; border:none; cursor:pointer;
@@ -141,12 +151,22 @@
     transition: transform .15s ease, top .15s ease;
   }
   .tab.active{ top:0; transform: translateY(-3px); box-shadow: var(--shadow); z-index:2;}
+
+  .secondary-tabs{
+    padding-left:0; margin-bottom:24px; padding-bottom:16px; border-bottom:2px dashed rgba(35,44,61,0.15);
+  }
+  .secondary-tabs .tab{ top:0; border-radius:8px; }
+  .secondary-tabs .tab.active{ transform:none; }
   .tab[data-tab="oversigt"]{--tab-bg:#DCD4BC; --tab-fg:#5B5741;}
   .tab[data-tab="oversigt"].active{--tab-bg:var(--paper-card); --tab-fg:var(--ink);}
   .tab[data-tab="dansk"]{--tab-bg:var(--dansk-soft); --tab-fg:#7A2A25;}
   .tab[data-tab="dansk"].active{--tab-bg:var(--dansk); --tab-fg:#fff;}
   .tab[data-tab="tema"]{--tab-bg:var(--tema-soft); --tab-fg:#204361;}
   .tab[data-tab="tema"].active{--tab-bg:var(--tema); --tab-fg:#fff;}
+  .tab[data-tab="ture"]{--tab-bg:var(--plum-soft); --tab-fg:#4A3355;}
+  .tab[data-tab="ture"].active{--tab-bg:var(--plum); --tab-fg:#fff;}
+  .tab[data-tab="aarshjul"]{--tab-bg:#E3DAC0; --tab-fg:#6B5B35;}
+  .tab[data-tab="aarshjul"].active{--tab-bg:#8A7A54; --tab-fg:#fff;}
   .tab[data-tab="links"]{--tab-bg:var(--gold-soft); --tab-fg:#7A5A15;}
   .tab[data-tab="links"].active{--tab-bg:var(--gold); --tab-fg:#fff;}
   .tab[data-tab="ideer"]{--tab-bg:var(--green-soft); --tab-fg:#2C4A38;}
@@ -330,7 +350,161 @@
   .month-card{background:var(--paper); border-radius:10px; border:1px solid rgba(35,44,61,0.08); overflow:hidden;}
 
   /* navigation cards inviting exploration of the other tabs */
+  /* forældre-overblik: denne uge / næste tur / lige nu i klassen */
+  .section-heading{ font-size:1.15rem; }
+  .klasse-info-section{ padding-bottom:6px; }
+  .aarshjul-section{
+    margin-top:30px; padding-top:24px; border-top:2px dashed rgba(35,44,61,0.15);
+  }
+  .glance-row{ display:grid; grid-template-columns:repeat(auto-fit, minmax(230px,1fr)); gap:14px; margin:22px 0 6px; }
+  .glance-card{
+    background:var(--paper-card); border:1.5px solid rgba(35,44,61,0.1); border-radius:12px;
+    padding:16px 18px; box-shadow:0 2px 8px rgba(35,44,61,0.05);
+  }
+  .glance-eyebrow{
+    font-family:'Space Mono',monospace; font-size:0.66rem; text-transform:uppercase; letter-spacing:0.06em;
+    color:var(--ink-soft); font-weight:700; display:block; margin-bottom:8px;
+  }
+  .glance-title{ font-family:'Fraunces',serif; font-weight:600; font-size:1.05rem; margin:0 0 4px; }
+  .glance-detail{ font-size:0.85rem; color:var(--ink); line-height:1.5; margin:0 0 3px; }
+  .week-strip{ display:flex; gap:8px; margin-bottom:10px; }
+  .week-strip-day{ display:flex; flex-direction:column; align-items:center; gap:5px; flex:1; }
+  .week-strip-day .wsd-name{ font-family:'Space Mono',monospace; font-size:0.66rem; color:var(--ink-soft); }
+  .week-strip-day .wsd-dot{ width:14px; height:14px; border-radius:50%; }
+  .week-strip-day.is-today .wsd-name{ color:var(--dansk); font-weight:700; }
+  .week-strip-day.is-today .wsd-dot{ box-shadow:0 0 0 3px var(--dansk-soft); }
+
   .nav-cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(215px,1fr)); gap:14px; margin:24px 0 34px;}
+
+  /* skoleliv & engagement — roterende, positivt inspirationsvindue */
+  .skoleliv-window{
+    background:linear-gradient(160deg, var(--green-soft) 0%, var(--paper-card) 70%);
+    border:1.5px solid rgba(62,102,80,0.25); border-radius:14px;
+    padding:20px 22px; margin:24px 0 30px;
+  }
+  .skoleliv-head{ margin-bottom:10px; }
+  .skoleliv-body{ min-height:98px; }
+  .skoleliv-titel{ font-family:'Fraunces',serif; font-weight:600; font-size:1.15rem; color:var(--ink); margin:0 0 6px; }
+  .skoleliv-tekst{ font-size:0.9rem; color:var(--ink); line-height:1.55; margin:0; max-width:640px; }
+  .skoleliv-kilde{ font-family:'Space Mono',monospace; font-size:0.68rem; color:var(--ink-soft); margin:8px 0 0; }
+  .skoleliv-footer{ display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:14px; }
+  .skoleliv-dots{ display:flex; gap:6px; }
+  .skoleliv-dot{
+    width:8px; height:8px; border-radius:50%; border:none; background:rgba(62,102,80,0.25); cursor:pointer; padding:0;
+  }
+  .skoleliv-dot.active{ background:var(--green); }
+  .skoleliv-more{
+    font-family:'Public Sans',sans-serif; font-weight:600; font-size:0.78rem; color:var(--green);
+    text-decoration:none; border-bottom:1.5px solid transparent;
+  }
+  .skoleliv-more:hover{ border-bottom-color:var(--green); }
+
+  /* læringsgenerator */
+  .laeringsgen-box{
+    background:linear-gradient(160deg, var(--gold-soft) 0%, var(--paper-card) 75%);
+    border:1.5px solid rgba(169,121,31,0.3); border-radius:14px;
+    padding:20px 22px; margin-bottom:28px;
+  }
+  .laeringsgen-box h3{ margin-bottom:6px; }
+  .laeringsgen-input-row{ display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+  .laeringsgen-input-row input{
+    flex:1; min-width:220px; font-family:inherit; font-size:0.88rem; padding:11px 14px;
+    border-radius:8px; border:1.5px solid rgba(169,121,31,0.35); background:var(--paper-card);
+  }
+  .laeringsgen-input-row input:focus{ outline:1.5px solid var(--gold); }
+  .laeringsgen-input-row .btn{ flex-shrink:0; }
+
+  /* featured links box (Dansk tab) */
+  .featured-links-box{
+    background:linear-gradient(160deg, var(--dansk-soft) 0%, var(--paper-card) 75%);
+    border:1.5px solid rgba(165,55,47,0.3); border-radius:14px;
+    padding:20px 22px; margin-bottom:8px;
+  }
+  .featured-links-box h3{ margin-bottom:6px; }
+  .featured-links-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-top:14px; }
+  .featured-link-card{
+    display:flex; flex-direction:column; gap:6px; background:var(--paper-card); border-radius:10px;
+    padding:14px 16px; text-decoration:none; border:1px solid rgba(35,44,61,0.08);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .featured-link-card:hover{ transform:translateY(-2px); box-shadow:var(--shadow); }
+  .featured-link-card .flc-title{ font-family:'Fraunces',serif; font-weight:600; font-size:1.05rem; color:var(--ink); }
+  .featured-link-card p{ font-size:0.83rem; color:var(--ink-soft); margin:0; line-height:1.4; }
+
+  /* Dansk-fanens fag-pille-vælger — ét tryk viser kategoriens links, ingen fold-ud */
+  .komp-browser{ margin-top:26px; }
+  .komp-pills{
+    display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;
+    padding-bottom:14px; border-bottom:1.5px solid rgba(35,44,61,0.1);
+  }
+  .komp-pill{
+    display:inline-flex; align-items:center; gap:7px; font-family:'Public Sans',sans-serif;
+    font-weight:600; font-size:0.85rem; padding:9px 15px 9px 11px; border-radius:24px;
+    border:1.5px solid var(--pillcol, var(--ink-soft)); background:var(--paper-card);
+    color:var(--ink); cursor:pointer; transition:background .15s ease, color .15s ease, transform .12s ease;
+  }
+  .komp-pill:hover{ transform:translateY(-1px); }
+  .komp-pill .komp-pill-icon{ font-size:0.95rem; line-height:1; }
+  .komp-pill .komp-pill-count{
+    font-family:'Space Mono',monospace; font-size:0.68rem; font-weight:700;
+    background:rgba(35,44,61,0.08); border-radius:20px; padding:1px 7px;
+  }
+  .komp-pill.active{
+    background:var(--pillcol, var(--ink)); color:#fff; box-shadow:var(--shadow);
+  }
+  .komp-pill.active .komp-pill-count{ background:rgba(255,255,255,0.25); color:#fff; }
+  .komp-content{
+    animation:komp-fade-in .18s ease;
+    border-left:3px solid var(--komp-accent, var(--dansk));
+    padding-left:14px;
+  }
+  @keyframes komp-fade-in{ from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:translateY(0);} }
+  @media (max-width:640px){
+    .komp-pills{ flex-wrap:nowrap; overflow-x:auto; padding-bottom:12px; -webkit-overflow-scrolling:touch; }
+    .komp-pill{ flex-shrink:0; }
+    .komp-content{ border-left:none; padding-left:0; border-top:3px solid var(--komp-accent, var(--dansk)); padding-top:14px; }
+  }
+
+  /* lektier (homework) inside the "Denne uge" card */
+  .lektie-block{ margin-top:14px; padding-top:12px; border-top:1px dashed rgba(35,44,61,0.15); }
+  .lektie-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; }
+  .lektie-admin-btn{
+    background:none; border:1px solid rgba(35,44,61,0.15); border-radius:6px; width:24px; height:24px;
+    font-size:0.75rem; color:var(--ink-soft); cursor:pointer; line-height:1; opacity:0.55;
+  }
+  .lektie-admin-btn:hover{ opacity:1; border-color:var(--ink); }
+  .lektie-list{ display:flex; flex-direction:column; gap:8px; }
+  .lektie-item{
+    display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; font-size:0.83rem; position:relative;
+    padding:9px 26px 9px 11px; border-radius:8px; border:1.5px solid var(--fagcol, rgba(35,44,61,0.15));
+    background:color-mix(in srgb, var(--fagcol, #ccc) 10%, var(--paper-card));
+  }
+  .lektie-fag{
+    font-family:'Space Mono',monospace; font-size:0.62rem; text-transform:uppercase; letter-spacing:0.04em;
+    color:#fff; padding:2px 7px; border-radius:4px; flex-shrink:0;
+  }
+  .lektie-tekst{ color:var(--ink); }
+  .lektie-dato{ font-family:'Space Mono',monospace; font-size:0.68rem; color:var(--ink-soft); margin-left:auto; }
+  .lektie-del{
+    position:absolute; right:7px; top:9px; background:none; border:none; cursor:pointer;
+    color:var(--ink-soft); font-size:0.78rem; opacity:0.6;
+  }
+  .lektie-del:hover{ opacity:1; color:var(--dansk); }
+  .lektie-add-form{
+    margin-top:12px; padding-top:10px; border-top:1px dashed rgba(35,44,61,0.15);
+    display:flex; flex-direction:column; gap:6px;
+  }
+  .lektie-add-form select, .lektie-add-form input{
+    font-family:inherit; font-size:0.8rem; padding:7px 9px; border-radius:6px;
+    border:1px solid rgba(35,44,61,0.2); background:var(--paper);
+  }
+  .lektie-dato-label{
+    display:flex; flex-direction:column; gap:4px; font-size:0.76rem; color:var(--ink-soft);
+  }
+  .lektie-add-form button{
+    font-family:'Public Sans',sans-serif; font-weight:600; font-size:0.8rem; cursor:pointer;
+    border:none; border-radius:7px; padding:8px 12px; background:var(--ink); color:var(--paper-card); margin-top:2px;
+  }
   .nav-card{
     display:block; text-align:left; width:100%; cursor:pointer; border:none; border-radius:12px;
     padding:20px 20px 44px; background:var(--paper); position:relative; overflow:hidden;
@@ -480,7 +654,7 @@
   }
 
   .toast-stack{
-    position:fixed; bottom:20px; left:50%; transform:translateX(-50%); z-index:300;
+    position:fixed; bottom:20px; left:50%; transform:translateX(-50%); z-index:500;
     display:flex; flex-direction:column; gap:8px; align-items:center; max-width:90vw;
   }
   .toast{
@@ -495,6 +669,52 @@
   }
   .toast button:hover{background:rgba(255,255,255,0.28);}
   @keyframes toast-in{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);}}
+
+  /* global admin modal */
+  .admin-modal-overlay{
+    display:none; position:fixed; inset:0; background:rgba(35,44,61,0.45); z-index:400;
+    align-items:flex-start; justify-content:center; padding:5vh 16px; overflow-y:auto;
+  }
+  .admin-modal-overlay.open{ display:flex; }
+  .admin-modal{
+    background:var(--paper-card); border-radius:14px; max-width:560px; width:100%;
+    box-shadow:var(--shadow); max-height:90vh; display:flex; flex-direction:column;
+  }
+  .admin-modal-head{
+    display:flex; align-items:center; justify-content:space-between; padding:18px 22px;
+    border-bottom:1px solid rgba(35,44,61,0.1);
+  }
+  .admin-modal-head h3{font-size:1.1rem;}
+  .admin-modal-close{
+    background:none; border:none; cursor:pointer; font-size:1rem; color:var(--ink-soft); padding:4px 8px;
+  }
+  .admin-modal-close:hover{ color:var(--ink); }
+  .admin-modal-body{ padding:18px 22px 24px; overflow-y:auto; }
+  .admin-section{ margin-bottom:26px; padding-bottom:22px; border-bottom:1px dashed rgba(35,44,61,0.15); }
+  .admin-section:last-child{ border-bottom:none; margin-bottom:0; padding-bottom:0; }
+  .admin-section h4{ font-family:'Fraunces',serif; font-size:1.0rem; margin-bottom:4px; }
+  .admin-section .admin-hint{ font-size:0.78rem; color:var(--ink-soft); margin-bottom:10px; }
+  .admin-existing{ display:flex; flex-direction:column; gap:6px; margin-bottom:10px; }
+  .admin-existing-item{
+    display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; font-size:0.8rem;
+    padding:7px 24px 7px 9px; border-radius:7px; background:var(--paper); position:relative;
+  }
+  .admin-existing-item .a-del{
+    position:absolute; right:5px; top:6px; background:none; border:none; cursor:pointer;
+    color:var(--ink-soft); font-size:0.75rem; opacity:0.6;
+  }
+  .admin-existing-item .a-del:hover{ opacity:1; color:var(--dansk); }
+  .admin-form{ display:flex; flex-direction:column; gap:7px; }
+  .admin-form select, .admin-form input, .admin-form textarea{
+    font-family:inherit; font-size:0.83rem; padding:8px 10px; border-radius:6px;
+    border:1px solid rgba(35,44,61,0.2); background:var(--paper); width:100%;
+  }
+  .admin-form label{ font-size:0.76rem; color:var(--ink-soft); display:flex; flex-direction:column; gap:3px; }
+  .admin-form button{
+    font-family:'Public Sans',sans-serif; font-weight:600; font-size:0.82rem; cursor:pointer;
+    border:none; border-radius:7px; padding:9px 14px; background:var(--ink); color:var(--paper-card); margin-top:3px;
+    align-self:flex-start;
+  }
 
   /* search field (Dansk tab) */
   .plan-search{
@@ -526,28 +746,32 @@
 </style>
 </head>
 <body>
-<div class="spine">
-  <div class="hole"></div><div class="hole"></div><div class="hole"></div><div class="hole"></div>
-  <div class="hole"></div><div class="hole"></div><div class="hole"></div><div class="hole"></div>
-  <div class="hole"></div><div class="hole"></div><div class="hole"></div>
-</div>
+<div class="spine"></div>
 <div class="app">
   <div class="hero">
-    <h1>Årshjulet</h1>
+    <h1>School is cool</h1>
     <div class="hero-right">
-      <span class="stamp">Dansk · Tema · Skoleår</span>
-      <div class="ture-dropdown">
-        <button class="ture-btn" id="ture-toggle" type="button">🧭 Ture for 3. klasse <span class="car">▾</span></button>
-        <button class="ture-admin-btn" id="ture-admin-toggle" type="button" title="Administrér ture">⚙</button>
-        <div class="ture-panel" id="ture-panel"></div>
-      </div>
-      <button class="hero-btn" id="backup-btn" type="button" title="Download alle data som fil">⬇ Backup</button>
+      <span class="stamp">Skoleåret 2026/2027</span>
       <button class="hero-btn" id="print-btn" type="button" title="Udskriftsvenlig visning">🖶 Udskriv</button>
+      <button class="hero-btn" id="global-admin-btn" type="button" title="Kun for lærer">❤️</button>
+    </div>
+  </div>
+  <div class="admin-modal-overlay" id="admin-modal-overlay">
+    <div class="admin-modal">
+      <div class="admin-modal-head">
+        <h3>Administrér indhold</h3>
+        <button type="button" class="admin-modal-close" id="admin-modal-close">✕</button>
+      </div>
+      <div class="admin-modal-body" id="admin-modal-body"></div>
     </div>
   </div>
   <nav class="tabs" id="tabs"></nav>
   <nav class="bottom-nav" id="bottom-nav"></nav>
   <main class="page" id="content"></main>
+  <footer class="app-footer">
+    <button type="button" id="backup-btn" class="footer-link">Download backup af alle data</button>
+    <p style="font-family:'Space Mono',monospace; font-size:0.68rem; color:rgba(31,77,46,0.35); margin-top:10px; letter-spacing:0.04em;">De Grønne · Viborg FF · Pokalvinder 2000</p>
+  </footer>
 </div>
 <div class="toast-stack" id="toast-stack"></div>
 
@@ -570,17 +794,10 @@
     if(link) link.href = URL.createObjectURL(blob);
   })();
 
-  const STORE = { dansk:'aarshjul-dansk-v3', tema:'aarshjul-tema-v1', links:'aarshjul-links-v1', ideer:'aarshjul-ideer-v1', ture:'aarshjul-ture-v1' };
+  const STORE = { dansk:'aarshjul-dansk-v3', tema:'aarshjul-tema-v1', links:'aarshjul-links-v1', ideer:'aarshjul-ideer-v1', ture:'aarshjul-ture-v2', lektier:'aarshjul-lektier-v1', status:'aarshjul-status-v1', kalender:'aarshjul-kalenderbeg-v1' };
   const KOMP_DANSK = ['Læsning','Fremstilling','Fortolkning','Kommunikation'];
 
   function uid(){ return Math.random().toString(36).slice(2,9); }
-
-  function schoolWeekOrder(uge){
-    // Skoleåret starter i august (uge ~27+) og løber til juni (uge ~25).
-    // Uger fra august og frem sorteres først; uger i januar-juni lægges bagefter.
-    const w = parseInt(uge, 10) || 0;
-    return w >= 27 ? w : w + 53;
-  }
 
   const seedDansk = [
     {id:uid(), uge:'33–41', periode:'Aug-Okt', emne:'STAV – dansk grammatik', indhold:'Langt opstartsforløb med stavning og grammatik fra STAV-forløbet (Dansk Psykologisk Forlag). Progression gennem forløbet: lydrette ord og retskrivningsrutiner → dobbeltkonsonanter og stumme bogstaver → ordklasser (navneord, udsagnsord, tillægsord).', maal:'Fremstilling'},
@@ -714,6 +931,7 @@
         </div>`;
     }).join('');
     return `
+      ${renderSecondaryTabsSlot()}
       <p class="section-intro">De fire faste forløb fra årskalenderen — <strong>Rummet, Opfinder, Medie</strong> og <strong>Mad</strong> — sammenkørt med Fælles Mål for alle de fag, der er gældende på 3. årgang og som forløbene reelt trækker på: dansk, matematik, engelsk, natur/teknologi og håndværk og design, samt de tværgående temaer. Perioderne er beregnet ud fra jeres kalender.</p>
       <div class="idea-grid">${cards}</div>
       <p class="footnote">Koblingerne er mit bedste bud på, hvilke kompetenceområder forløbene trækker på — brug dem som udgangspunkt, og tilret dem gerne efter jeres egen tilrettelæggelse. Tjek altid det aktuelle faghæfte på emu.dk.</p>
@@ -801,7 +1019,14 @@
     `;
   }
 
-  let state = { dansk:null, tema:null, links:null, ture:null, active:'oversigt' };
+  let state = { dansk:null, tema:null, links:null, ture:null, lektier:null, status:null, kalender:null, active:'oversigt' };
+
+  const LEKTIE_FAG = ['Dansk','Matematik','Tema','Tur'];
+  const LEKTIE_FAG_COLOR = { Dansk:'var(--dansk)', Matematik:'var(--gold)', Tema:'var(--plum)', Tur:'var(--tema)' };
+  const seedLektier = [
+    { id:uid(), fag:'Dansk', tekst:'Læs 10 minutter i "Brune", og øv ugens gloser fra STAV-forløbet.', dato:'Til mandag', createdAt: Date.now()-172800000 },
+    { id:uid(), fag:'Matematik', tekst:'Lav siderne om multiplikation i regnehæftet, som blev gennemgået i timen.', dato:'Til onsdag', createdAt: Date.now()-86400000 }
+  ];
 
   // ===== SUPABASE OPSÆTNING =====
   // Udfyld de to linjer herunder med dine egne værdier fra Supabase
@@ -893,9 +1118,11 @@
     state.tema  = await load(STORE.tema, seedTema);
     state.links = await load(STORE.links, seedLinks);
     state.ture  = await load(STORE.ture, seedTure);
+    state.lektier = await load(STORE.lektier, seedLektier);
+    state.status = await load(STORE.status, []);
+    state.kalender = await load(STORE.kalender, []);
     renderTabs();
     render();
-    initTureDropdown();
     setupRealtime();
     initHeaderButtons();
   }
@@ -905,12 +1132,28 @@
     if(backupBtn) backupBtn.addEventListener('click', downloadBackup);
     const printBtn = document.getElementById('print-btn');
     if(printBtn) printBtn.addEventListener('click', ()=>window.print());
+    const adminBtn = document.getElementById('global-admin-btn');
+    const overlay = document.getElementById('admin-modal-overlay');
+    const closeBtn = document.getElementById('admin-modal-close');
+    if(adminBtn && overlay){
+      adminBtn.addEventListener('click', ()=>{
+        overlay.classList.add('open');
+        renderAdminModalBody();
+      });
+    }
+    if(closeBtn && overlay){
+      closeBtn.addEventListener('click', ()=>overlay.classList.remove('open'));
+    }
+    if(overlay){
+      overlay.addEventListener('click', e=>{ if(e.target===overlay) overlay.classList.remove('open'); });
+    }
   }
 
   function downloadBackup(){
     const payload = {
       exporteret: new Date().toISOString(),
-      dansk: state.dansk, tema: state.tema, links: state.links, ture: state.ture
+      dansk: state.dansk, tema: state.tema, links: state.links, ture: state.ture, lektier: state.lektier,
+      status: state.status, kalender: state.kalender
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'});
     const url = URL.createObjectURL(blob);
@@ -924,77 +1167,162 @@
     showToast('Backup downloadet ✓');
   }
 
-  function initTureDropdown(){
-    const panel = document.getElementById('ture-panel');
-    const btn = document.getElementById('ture-toggle');
-    const adminBtn = document.getElementById('ture-admin-toggle');
-    if(!panel || !btn || !adminBtn) return;
-    let adminMode = false;
-
-    function refreshPanel(){
-      panel.innerHTML = renderTureDropdown(adminMode);
-    }
-    refreshPanel();
-
-    btn.addEventListener('click', e=>{
-      e.stopPropagation();
-      panel.classList.toggle('open');
-      btn.classList.toggle('open');
-    });
-    adminBtn.addEventListener('click', e=>{
-      e.stopPropagation();
-      adminMode = !adminMode;
-      adminBtn.classList.toggle('on', adminMode);
-      refreshPanel();
-      panel.classList.add('open');
-    });
-    panel.addEventListener('click', e=>{
-      e.stopPropagation();
-      const delId = e.target.dataset.delTur;
-      if(delId){
-        const idx = state.ture.findIndex(t=>t.id===delId);
-        const removed = state.ture[idx];
-        state.ture = state.ture.filter(t=>t.id!==delId);
-        queueSave(STORE.ture, state.ture, {silent:true});
-        refreshPanel();
-        showToast('Tur slettet', {
-          actionLabel:'Fortryd',
-          onAction: ()=>{
-            state.ture.splice(idx, 0, removed);
-            queueSave(STORE.ture, state.ture, {silent:true});
-            refreshPanel();
-          }
-        });
+  function deleteWithUndo(slot, id, label){
+    const idx = state[slot].findIndex(x=>x.id===id);
+    const removed = state[slot][idx];
+    state[slot] = state[slot].filter(x=>x.id!==id);
+    queueSave(STORE[slot], state[slot], {silent:true});
+    renderAdminModalBody();
+    render();
+    showToast(label+' slettet', {
+      actionLabel:'Fortryd',
+      onAction: ()=>{
+        state[slot].splice(idx, 0, removed);
+        queueSave(STORE[slot], state[slot], {silent:true});
+        renderAdminModalBody();
+        render();
       }
     });
-    panel.addEventListener('submit', e=>{
-      if(e.target.id !== 'ture-add-form') return;
-      e.preventDefault();
-      const fd = new FormData(e.target);
-      state.ture.push({
-        id: uid(),
-        navn: fd.get('navn'),
-        dato: fd.get('dato'),
-        klasse: fd.get('klasse'),
-        forloeb: fd.get('forloeb') || null,
-        tekst: fd.get('tekst') || ''
+  }
+
+  function renderAdminModalBody(){
+    const body = document.getElementById('admin-modal-body');
+    if(!body) return;
+
+    const lektierList = [...state.lektier].sort((a,b)=>b.createdAt-a.createdAt).map(l=>`
+      <div class="admin-existing-item">
+        <span class="lektie-fag" style="background:${LEKTIE_FAG_COLOR[l.fag]||'var(--ink-soft)'}">${esc(l.fag)}</span>
+        <span>${esc(l.tekst)} — ${esc(formatLektieDato(l.dato))}</span>
+        <button type="button" class="a-del" data-del="lektier" data-id="${l.id}" title="Slet">✕</button>
+      </div>`).join('') || '<p class="admin-hint">Ingen lektier endnu.</p>';
+
+    const tureList = [...state.ture].map(t=>`
+      <div class="admin-existing-item">
+        <span class="lektie-fag" style="background:${FORLOEB_COLORS[t.forloeb]||'var(--ink-soft)'}">${esc(t.forloeb||'Ikke koblet')}</span>
+        <span>${esc(t.navn)} — ${esc(t.dato)} · ${esc(t.klasse)}</span>
+        <button type="button" class="a-del" data-del="ture" data-id="${t.id}" title="Slet">✕</button>
+      </div>`).join('') || '<p class="admin-hint">Ingen ture endnu.</p>';
+
+    const statusList = [...state.status].sort((a,b)=>b.createdAt-a.createdAt).map(s=>`
+      <div class="admin-existing-item">
+        <span>${esc(s.tekst)}</span>
+        <button type="button" class="a-del" data-del="status" data-id="${s.id}" title="Slet">✕</button>
+      </div>`).join('') || '<p class="admin-hint">Ingen ekstra statusnoter endnu.</p>';
+
+    const kalenderList = [...state.kalender].sort((a,b)=>a.dato.localeCompare(b.dato)).map(k=>`
+      <div class="admin-existing-item">
+        <span>${esc(formatLektieDato(k.dato))} — ${esc(k.tekst)}</span>
+        <button type="button" class="a-del" data-del="kalender" data-id="${k.id}" title="Slet">✕</button>
+      </div>`).join('') || '<p class="admin-hint">Ingen ekstra kalenderbegivenheder endnu.</p>';
+
+    body.innerHTML = `
+      <div class="admin-section">
+        <h4>Lektier</h4>
+        <p class="admin-hint">Vises under "Orienteringer" i "Denne uge" på Oversigt.</p>
+        <div class="admin-existing">${lektierList}</div>
+        <form class="admin-form" id="admin-lektie-form">
+          <select name="fag">${LEKTIE_FAG.map(f=>`<option>${f}</option>`).join('')}</select>
+          <input type="text" name="tekst" placeholder="Hvad skal eleverne lave?" required>
+          <label>Skal være klar til:<input type="date" name="dato" required></label>
+          <button type="submit">+ Tilføj lektie</button>
+        </form>
+      </div>
+
+      <div class="admin-section">
+        <h4>Ture</h4>
+        <p class="admin-hint">Vises på Ture-fanen, kategoriseret efter forløb.</p>
+        <div class="admin-existing">${tureList}</div>
+        <form class="admin-form" id="admin-tur-form">
+          <input type="text" name="navn" placeholder="Turens navn" required>
+          <input type="text" name="dato" placeholder="Dato (fx 12. september 2026)" required>
+          <input type="text" name="klasse" placeholder="Klasse (fx 3. årgang)" required>
+          <select name="forloeb">
+            <option value="">Ikke koblet til et forløb</option>
+            <option value="Rummet">Rummet</option>
+            <option value="Opfinder">Opfinder</option>
+            <option value="Medie">Medie</option>
+            <option value="Mad">Mad</option>
+          </select>
+          <input type="text" name="tekst" placeholder="Kort note (valgfri)">
+          <button type="submit">+ Tilføj tur</button>
+        </form>
+      </div>
+
+      <div class="admin-section">
+        <h4>Statusnoter</h4>
+        <p class="admin-hint">Ekstra statusnoter — vises nederst i "Trivselsforældre"-kortet på Oversigt, sammen med det, appen selv regner ud (aktivt forløb/dansk-emne).</p>
+        <div class="admin-existing">${statusList}</div>
+        <form class="admin-form" id="admin-status-form">
+          <input type="text" name="tekst" placeholder="Fx \"Klassen øver sig til fremvisning fredag\"" required>
+          <button type="submit">+ Tilføj statusnote</button>
+        </form>
+      </div>
+
+      <div class="admin-section">
+        <h4>Årshjulet</h4>
+        <p class="admin-hint">Tilføjer en begivenhed til en bestemt dato — vises i kalenderen på Oversigt.</p>
+        <div class="admin-existing">${kalenderList}</div>
+        <form class="admin-form" id="admin-kalender-form">
+          <label>Dato:<input type="date" name="dato" required></label>
+          <input type="text" name="tekst" placeholder="Hvad sker der denne dag?" required>
+          <button type="submit">+ Tilføj til årshjulet</button>
+        </form>
+      </div>
+    `;
+
+    body.querySelectorAll('.a-del').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const slot = btn.dataset.del;
+        const label = {lektier:'Lektie', ture:'Tur', status:'Statusnote', kalender:'Begivenhed'}[slot] || 'Element';
+        deleteWithUndo(slot, btn.dataset.id, label);
       });
-      queueSave(STORE.ture, state.ture);
-      refreshPanel();
     });
-    document.addEventListener('click', e=>{
-      if(!panel.classList.contains('open')) return;
-      if(e.target === btn || btn.contains(e.target)) return;
-      if(e.target === adminBtn || adminBtn.contains(e.target)) return;
-      if(panel.contains(e.target)) return;
-      panel.classList.remove('open');
-      btn.classList.remove('open');
+
+    const lektieForm = document.getElementById('admin-lektie-form');
+    if(lektieForm) lektieForm.addEventListener('submit', e=>{
+      e.preventDefault();
+      const fd = new FormData(lektieForm);
+      state.lektier.push({ id:uid(), fag:fd.get('fag'), tekst:fd.get('tekst'), dato:fd.get('dato'), createdAt:Date.now() });
+      queueSave(STORE.lektier, state.lektier);
+      renderAdminModalBody(); render();
+      showToast('Lektie tilføjet — vises under "Orienteringer" i "Denne uge" på Oversigt ✓');
+    });
+
+    const turForm = document.getElementById('admin-tur-form');
+    if(turForm) turForm.addEventListener('submit', e=>{
+      e.preventDefault();
+      const fd = new FormData(turForm);
+      state.ture.push({ id:uid(), navn:fd.get('navn'), dato:fd.get('dato'), klasse:fd.get('klasse'), forloeb:fd.get('forloeb')||null, tekst:fd.get('tekst')||'' });
+      queueSave(STORE.ture, state.ture);
+      renderAdminModalBody(); render();
+      showToast('Tur tilføjet — vises på Ture-fanen og under "Næste tur" på Oversigt ✓');
+    });
+
+    const statusForm = document.getElementById('admin-status-form');
+    if(statusForm) statusForm.addEventListener('submit', e=>{
+      e.preventDefault();
+      const fd = new FormData(statusForm);
+      state.status.push({ id:uid(), tekst:fd.get('tekst'), createdAt:Date.now() });
+      queueSave(STORE.status, state.status);
+      renderAdminModalBody(); render();
+      showToast('Statusnote tilføjet — vises nederst i "Trivselsforældre" på Oversigt ✓');
+    });
+
+    const kalenderForm = document.getElementById('admin-kalender-form');
+    if(kalenderForm) kalenderForm.addEventListener('submit', e=>{
+      e.preventDefault();
+      const fd = new FormData(kalenderForm);
+      state.kalender.push({ id:uid(), dato:fd.get('dato'), tekst:fd.get('tekst'), createdAt:Date.now() });
+      queueSave(STORE.kalender, state.kalender);
+      renderAdminModalBody(); render();
+      showToast('Begivenhed tilføjet — vises i kalenderen på Årshjulet ✓');
     });
   }
 
   const TABS = [
-    ['oversigt','Oversigt','🏠'], ['dansk','Dansk','📖'], ['tema','Tema','🧩'], ['links','Links','🔗'], ['ideer','Temaidéer','💡']
+    ['oversigt','Oversigt','🏠'], ['dansk','Dansk','📖'], ['links','Links','🔗'], ['tema','Tema','🧩'], ['ideer','Temaidéer','💡'], ['ture','Ture','🧭'], ['aarshjul','Årshjulet','📅']
   ];
+  const SECONDARY_TABS = [];
 
   function goToTab(id, opts={}){
     state.active = id;
@@ -1036,7 +1364,7 @@
     document.getElementById('tabs').innerHTML = TABS.map(([id,label]) =>
       `<button class="tab${state.active===id?' active':''}" data-tab="${id}">${label}</button>`
     ).join('');
-    document.querySelectorAll('.tab').forEach(btn=>{
+    document.querySelectorAll('#tabs .tab').forEach(btn=>{
       btn.addEventListener('click', ()=>goToTab(btn.dataset.tab));
     });
     const bottomNav = document.getElementById('bottom-nav');
@@ -1050,6 +1378,21 @@
     }
   }
 
+  function renderSecondaryTabsSlot(){
+    return '';
+  }
+
+  function bindSecondaryTabs(){
+    const el = document.getElementById('secondary-tabs');
+    if(!el) return;
+    el.innerHTML = SECONDARY_TABS.map(([id,label]) =>
+      `<button class="tab${state.active===id?' active':''}" data-tab="${id}">${label}</button>`
+    ).join('');
+    el.querySelectorAll('.tab').forEach(btn=>{
+      btn.addEventListener('click', ()=>goToTab(btn.dataset.tab));
+    });
+  }
+
   function esc(s){ return String(s??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
   function render(){
@@ -1057,6 +1400,8 @@
     if(state.active==='oversigt') c.innerHTML = renderOversigt();
     else if(state.active==='dansk') c.innerHTML = renderPlan('dansk','Dansk', KOMP_DANSK);
     else if(state.active==='tema') c.innerHTML = renderTemaForloeb();
+    else if(state.active==='ture') c.innerHTML = renderTureTab();
+    else if(state.active==='aarshjul') c.innerHTML = renderAarshjulTab();
     else if(state.active==='links') c.innerHTML = renderLinks();
     else if(state.active==='ideer') c.innerHTML = renderIdeer();
     bindEvents();
@@ -1085,8 +1430,10 @@
         if(!c) return '<div class="day-cell empty"></div>';
         const dt = new Date(c.date+'T00:00:00');
         const isWeekend = c.wd>=5;
-        const tag = c.tags[0] || '';
-        const evText = c.events.join(' · ');
+        const customEvs = state.kalender.filter(k=>k.dato===c.date).map(k=>k.tekst);
+        const allEvents = [...c.events, ...customEvs];
+        const tag = c.tags[0] || (customEvs.length ? 'event' : '');
+        const evText = allEvents.join(' · ');
         const cls = ['day-cell'];
         if(isWeekend) cls.push('weekend');
         if(tag) cls.push(tag);
@@ -1099,7 +1446,7 @@
       weekRows.push(`<div class="wk-row"><span class="wk-num">${wkNum}</span>${cellsHtml}</div>`);
     }
 
-    const eventDays = days.filter(d=>d.events.length).length;
+    const eventDays = new Set([...days.filter(d=>d.events.length).map(d=>d.date), ...state.kalender.filter(k=>days.some(d=>d.date===k.dato)).map(k=>k.dato)]).size;
 
     return `
       <div class="month-card" data-month-idx="${monthIdx}-${year}">
@@ -1126,144 +1473,329 @@
 
   const seedTure = [
     { id:uid(), dato:'9. september 2026', klasse:'3.b', navn:'Experimentarium', tekst:'Besøg på det interaktive naturvidenskabscenter, som en del af Rummet-ugerne.', forloeb:'Rummet' },
-    { id:uid(), dato:'10. september 2026', klasse:'3. årgang', navn:'Tur til Zebu', tekst:'Udflugt til Zebu, i forlængelse af Rummet-forløbet.', forloeb:'Rummet' },
-    { id:uid(), dato:'24. september 2026', klasse:'3. årgang', navn:'Tur til Arken', tekst:'Teamdag med besøg på kunstmuseet Arken.', forloeb:'Rummet' },
+    { id:uid(), dato:'10. september 2026', klasse:'3. årgang', navn:'Tur til Zebu', tekst:'Udflugt til Zebu — ikke koblet til et bestemt forløb.', forloeb:null },
+    { id:uid(), dato:'24. september 2026', klasse:'3. årgang', navn:'Tur til Arken', tekst:'Teamdag med besøg på kunstmuseet Arken — ikke koblet til et bestemt forløb.', forloeb:null },
     { id:uid(), dato:'1. oktober 2026', klasse:'3. årgang', navn:'Planetariet – Jordens historie', tekst:'Besøg i planetariet, som afslutning på Rummet-forløbet.', forloeb:'Rummet' },
-    { id:uid(), dato:'29. oktober 2026', klasse:'3. årgang', navn:'Tur til Zebu', tekst:'Endnu et besøg hos Zebu, denne gang i Opfinder-ugen.', forloeb:'Opfinder' },
+    { id:uid(), dato:'29. oktober 2026', klasse:'3. årgang', navn:'Tur til Zebu', tekst:'Endnu et besøg hos Zebu — ikke koblet til et bestemt forløb.', forloeb:null },
     { id:uid(), dato:'27. august 2026', klasse:'3.c', navn:'Kunstneren for en dag – Thorvaldsens Museum', tekst:'Eleverne leger kunstner for en dag på Thorvaldsens Museum. Forløbet kan findes på aabenskole.dk.', forloeb:null },
     { id:uid(), dato:'19. maj 2027', klasse:'3.A og 3.B', navn:'Sagnlandet', tekst:'Del af skolens faste turkanon — ikke koblet til et af de fire temaforløb.', forloeb:null },
     { id:uid(), dato:'20. maj 2027', klasse:'3.C', navn:'Sagnlandet', tekst:'Del af skolens faste turkanon — ikke koblet til et af de fire temaforløb.', forloeb:null }
   ];
 
-  function tureGroup(navn, farve, ture, adminMode){
-    const items = ture.length
+  function tureSection(navn, farve, ture){
+    const cards = ture.length
       ? ture.map(t=>`
-          <div class="ture-item${adminMode?' admin':''}">
-            <span class="navn">${esc(t.navn)}</span>
-            <span class="meta">${esc(t.dato)} · ${esc(t.klasse)}</span>
-            ${adminMode?`<button class="ture-item-del" data-del-tur="${t.id}" title="Slet tur">✕</button>`:''}
+          <div class="idea-card">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+              <h3 style="margin:0;">${esc(t.navn)}</h3>
+            </div>
+            <p style="font-family:'Space Mono',monospace; font-size:0.72rem; color:${farve}; margin:6px 0;">${esc(t.dato)} · ${esc(t.klasse)}</p>
+            <p>${esc(t.tekst)}</p>
           </div>`).join('')
-      : '<p class="ture-empty">Ingen ture registreret.</p>';
+      : '<p class="empty">Ingen ture registreret.</p>';
     return `
-      <div class="ture-group">
-        <h5><span class="dot" style="background:${farve}"></span>${esc(navn)}</h5>
-        ${items}
+      <div class="fag-section">
+        <div class="fag-section-head"><span class="dot" style="background:${farve}"></span><h4>${esc(navn)}</h4></div>
+        <div class="idea-grid">${cards}</div>
       </div>`;
   }
 
-  function renderTureDropdown(adminMode){
-    const groups = TURE_FORLOEB_META.map(m=>tureGroup(m.forloeb, m.farve, state.ture.filter(t=>t.forloeb===m.forloeb), adminMode)).join('');
-    const uden = tureGroup('Ikke koblet til et forløb (turkanon m.m.)', '#8A8468', state.ture.filter(t=>!t.forloeb), adminMode);
-    const form = adminMode ? `
-      <form class="ture-add-form" id="ture-add-form">
-        <input type="text" name="navn" placeholder="Turens navn" required>
-        <input type="text" name="dato" placeholder="Dato (fx 12. september 2026)" required>
-        <input type="text" name="klasse" placeholder="Klasse (fx 3. årgang)" required>
-        <select name="forloeb">
-          <option value="">Ikke koblet til et forløb</option>
-          <option value="Rummet">Rummet</option>
-          <option value="Opfinder">Opfinder</option>
-          <option value="Medie">Medie</option>
-          <option value="Mad">Mad</option>
-        </select>
-        <input type="text" name="tekst" placeholder="Kort note (valgfri)">
-        <button type="submit">+ Tilføj tur</button>
-      </form>` : '';
+  function renderTureTab(){
+    const groups = TURE_FORLOEB_META.map(m=>tureSection(m.forloeb, m.farve, state.ture.filter(t=>t.forloeb===m.forloeb))).join('');
+    const uden = tureSection('Ikke koblet til et forløb (turkanon m.m.)', '#8A8468', state.ture.filter(t=>!t.forloeb));
     return `
-      <p class="intro">${adminMode?'Admin-tilstand: tilføj nye ture eller slet eksisterende med ✕.':'Alle ture for 3. klasse fra årskalenderen, indekseret efter temaforløb.'}</p>
+      ${renderSecondaryTabsSlot()}
+      <p class="section-intro">Alle ture for 3. klasse fra årskalenderen, indekseret efter temaforløb. Tilføj eller redigér ture via ❤️-knappen i toppen af siden.</p>
       ${groups}
       ${uden}
-      ${form}
     `;
+  }
+
+  const DA_MONTHS = {januar:0,februar:1,marts:2,april:3,maj:4,juni:5,juli:6,august:7,september:8,oktober:9,november:10,december:11};
+  const TAG_META = {
+    prep:   { label:'Forberedelsesdag for lærerne', color:'var(--gold)' },
+    team:   { label:'Teamdag', color:'var(--plum)' },
+    foraeldre: { label:'Skole møder hjem', color:'var(--tema)' },
+    ferie:  { label:'Ferie / fridag', color:'var(--green)' },
+    event:  { label:'Særlig skoledag', color:'var(--dansk)' },
+    moede:  { label:'Lærermøde (påvirker ikke skoledagen)', color:'#8A8468' },
+    rotation: { label:'Almindelig skoledag', color:'#B3AB86' }
+  };
+
+  function todayISO(){ return new Date().toISOString().slice(0,10); }
+  function getTodayData(){ return CALENDAR_DATA.find(d=>d.date===todayISO()) || null; }
+  function getThisWeekData(){
+    const today = getTodayData();
+    if(!today) return null;
+    return CALENDAR_DATA.filter(d=>d.week===today.week && d.wd<5);
+  }
+  function parseDanishDate(str){
+    const m = String(str).match(/(\d{1,2})\.\s*([a-zæøåA-ZÆØÅ]+)\s*(\d{4})/);
+    if(!m) return null;
+    const month = DA_MONTHS[m[2].toLowerCase()];
+    if(month===undefined) return null;
+    return new Date(parseInt(m[3],10), month, parseInt(m[1],10));
+  }
+  function getNextTrip(){
+    const now = new Date(); now.setHours(0,0,0,0);
+    const withDates = state.ture.map(t=>({...t, _d:parseDanishDate(t.dato)})).filter(t=>t._d && t._d>=now);
+    withDates.sort((a,b)=>a._d-b._d);
+    return withDates[0] || null;
+  }
+  function parseUgeRange(ugeStr){
+    const parts = String(ugeStr).split(/[–-]/).map(s=>parseInt(s,10)).filter(n=>!isNaN(n));
+    if(parts.length===0) return null;
+    return parts.length===1 ? [parts[0],parts[0]] : [parts[0],parts[1]];
+  }
+  function weekInRange(wk, range){
+    const so = w => w>=27 ? w : w+53;
+    return so(wk) >= so(range[0]) && so(wk) <= so(range[1]);
+  }
+  function getActiveForloebNavn(){
+    const today = getTodayData();
+    if(!today) return null;
+    return ['Rummet','Opfinder','Medie','Mad'].find(n=>today.events.some(e=>e.toLowerCase().includes(n.toLowerCase()))) || null;
+  }
+  function getActiveDanskRow(){
+    const today = getTodayData();
+    if(!today) return null;
+    return state.dansk.find(r=>{ const rg = parseUgeRange(r.uge); return rg && weekInRange(today.week, rg); }) || null;
+  }
+
+  function formatLektieDato(str){
+    const m = String(str).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if(!m) return str; // gammel fritekst-værdi (fx "Til mandag") vises som den er
+    const d = new Date(parseInt(m[1],10), parseInt(m[2],10)-1, parseInt(m[3],10));
+    return 'Til ' + d.getDate() + '. ' + MONTH_NAMES[d.getMonth()].toLowerCase();
+  }
+
+  function renderLektieListe(){
+    const sorted = [...state.lektier].sort((a,b)=>b.createdAt-a.createdAt);
+    if(!sorted.length) return '<p class="glance-detail" style="font-style:italic; color:var(--ink-soft);">Ingen lektier lagt op endnu.</p>';
+    return sorted.slice(0,6).map(l=>{
+      const color = LEKTIE_FAG_COLOR[l.fag] || 'var(--ink-soft)';
+      return `
+      <div class="lektie-item" style="--fagcol:${color}">
+        <span class="lektie-fag" style="background:${color}">${esc(l.fag)}</span>
+        <span class="lektie-tekst">${esc(l.tekst)}</span>
+        <span class="lektie-dato">${esc(formatLektieDato(l.dato))}</span>
+      </div>`;
+    }).join('');
+  }
+
+  function renderUgensOverblik(){
+    const today = getTodayData();
+    const weekDays = getThisWeekData();
+    const nextTrip = getNextTrip();
+    const activeForloeb = getActiveForloebNavn();
+    const activeDansk = getActiveDanskRow();
+    const todayIso = todayISO();
+
+    const lektieBlock = `
+      <div class="lektie-block">
+        <div class="lektie-head">
+          <span class="glance-eyebrow" style="margin-bottom:0;">Orienteringer</span>
+        </div>
+        <div class="lektie-list">${renderLektieListe()}</div>
+      </div>`;
+
+    const weekCard = weekDays ? `
+      <div class="glance-card">
+        <span class="glance-eyebrow">Denne uge · uge ${today.week}</span>
+        <div class="week-strip">
+          ${weekDays.map(d=>{
+            const tag = d.tags[0];
+            const meta = TAG_META[tag];
+            const label = meta ? meta.label : (d.events[0] || 'Almindelig skoledag');
+            const color = meta ? meta.color : '#B3AB86';
+            return `<div class="week-strip-day${d.date===todayIso?' is-today':''}" title="${esc(label)}">
+              <span class="wsd-name">${WD_LABELS[d.wd]}</span>
+              <span class="wsd-dot" style="background:${color}"></span>
+            </div>`;
+          }).join('')}
+        </div>
+        <p class="glance-detail">${today ? esc((TAG_META[today.tags[0]]||{}).label || today.events[0] || 'Almindelig skoledag i dag.') : ''}</p>
+        ${lektieBlock}
+      </div>` : `
+      <div class="glance-card">
+        <span class="glance-eyebrow">Denne uge</span>
+        <p class="glance-detail">Uden for skoleåret 2026/27 lige nu — tjek kalenderen for de rigtige datoer.</p>
+        ${lektieBlock}
+      </div>`;
+
+    const tripCard = nextTrip ? `
+      <div class="glance-card">
+        <span class="glance-eyebrow">Næste tur</span>
+        <p class="glance-title">${esc(nextTrip.navn)}</p>
+        <p class="glance-detail">${esc(nextTrip.dato)} · ${esc(nextTrip.klasse)}</p>
+        <p class="glance-detail">${esc(nextTrip.tekst)}</p>
+      </div>` : `
+      <div class="glance-card">
+        <span class="glance-eyebrow">Næste tur</span>
+        <p class="glance-detail">Ingen kommende ture registreret lige nu — se fanen Ture for hele listen.</p>
+      </div>`;
+
+    const nowLines = [];
+    if(activeForloeb) nowLines.push(`Klassen er i gang med forløbet <strong>${esc(activeForloeb)}</strong>.`);
+    if(activeDansk) nowLines.push(`I dansk arbejdes der med <strong>${esc(activeDansk.emne)}</strong>.`);
+    [...state.status].sort((a,b)=>b.createdAt-a.createdAt).forEach(s=>nowLines.push(esc(s.tekst)));
+    const nowCard = `
+      <div class="glance-card">
+        <span class="glance-eyebrow">Trivselsforældre</span>
+        <div class="trivsel-body" id="trivsel-body"></div>
+        <div class="trivsel-dots" id="trivsel-dots"></div>
+        ${nowLines.length ? `<div style="margin-top:12px; padding-top:10px; border-top:1px dashed rgba(35,44,61,0.15);">${nowLines.map(l=>`<p class="glance-detail">${l}</p>`).join('')}</div>` : ''}
+      </div>`;
+
+    return `
+      <div class="klasse-info-section">
+        <h3 class="section-heading">Klassens informationer</h3>
+        <div class="glance-row">${weekCard}${tripCard}${nowCard}</div>
+      </div>
+    `;
+  }
+
+  let trivselIndex = 0;
+  let trivselTimer = null;
+  const TRIVSEL_IDEER = [
+    { tag:'Uformelt', titel:'Legegruppe på skift', tekst:'Del klassen op i mindre legegrupper, der på skift mødes hjemme hos hinanden en eftermiddag — nemt at gå til, og børnene lærer klassekammeraterne bedre at kende uden for skoletiden.' },
+    { tag:'Sæsonarrangement', titel:'Fælles sensommerfest', tekst:'En uformel aften eller eftermiddag i skolegården med medbragt mad — allerede en tradition på skolen (se Sensommerfest i Årshjulet) og et nemt sted at møde de andre familier.' },
+    { tag:'Aktivt', titel:'Familie-cykeltur eller skovtur', tekst:'En fælles tur en lørdag formiddag, hvor hele klassen — børn, søskende og forældre — er inviteret. Ingen tilmelding, bare mød op.' },
+    { tag:'Fællesskabende', titel:'Forældre-arbejdsdag', tekst:'Saml forældrene til et par timers praktisk arbejde, fx at forskønne skolegården eller klasselokalet — man arbejder side om side, og det skaber naturlige snakke.' },
+    { tag:'Hverdagsnært', titel:'Fællesspisning', tekst:'En enkel fællesspisning på skolen, hvor alle tager en ret med — lavpraktisk at arrangere, og en god anledning til at forældrene også lærer hinanden at kende.' },
+    { tag:'Inspiration', titel:'Skole og Forældre', tekst:'skole-foraeldre.dk har flere konkrete idéer og erfaringer med at styrke klassefællesskabet.', url:'https://skole-foraeldre.dk' }
+  ];
+
+  function initTrivselRotator(){    const body = document.getElementById('trivsel-body');
+    const dotsEl = document.getElementById('trivsel-dots');
+    if(!body || !dotsEl){ clearInterval(trivselTimer); trivselTimer = null; return; }
+
+    function show(i){
+      trivselIndex = (i + TRIVSEL_IDEER.length) % TRIVSEL_IDEER.length;
+      const item = TRIVSEL_IDEER[trivselIndex];
+      const linkHtml = item.url ? `<a href="${esc(item.url)}" target="_blank" rel="noopener" style="font-size:0.78rem; font-weight:600; color:var(--dansk);">Besøg siden →</a>` : '';
+      body.innerHTML = `<span class="fag-tag" style="margin-bottom:6px;">${esc(item.tag)}</span><p class="glance-title" style="margin-top:6px;">${esc(item.titel)}</p><p class="glance-detail">${esc(item.tekst)}</p>${linkHtml}`;
+      dotsEl.querySelectorAll('.skoleliv-dot').forEach((d,idx)=>d.classList.toggle('active', idx===trivselIndex));
+    }
+    dotsEl.innerHTML = TRIVSEL_IDEER.map((_,i)=>`<button type="button" class="skoleliv-dot" data-i="${i}" aria-label="Vis idé ${i+1}"></button>`).join('');
+    dotsEl.querySelectorAll('.skoleliv-dot').forEach(btn=>{
+      btn.addEventListener('click', ()=>{ show(parseInt(btn.dataset.i,10)); resetTimer(); });
+    });
+    function resetTimer(){
+      clearInterval(trivselTimer);
+      trivselTimer = setInterval(()=>show(trivselIndex+1), 9000);
+    }
+    show(trivselIndex);
+    resetTimer();
+  }
+
+  let skolelivIndex = 0;
+  let skolelivTimer = null;
+  const SKOLELIV_ITEMS = [
+    { titel:'Spørg specifikt, ikke bredt', tekst:'"Hvordan var skolen?" er svært at svare på. Prøv i stedet "Hvem sad du ved siden af i dag?" eller "Hvad lo I af i frikvarteret?" — konkrete spørgsmål åbner samtalen langt bedre.' },
+    { titel:'Trivslen stiger igen', tekst:'Den nationale trivselsmåling viser fremgang tredje år i træk — landsgennemsnittet ligger nu på 88,1 procent af eleverne i god trivsel, en klar vending efter flere svære år.', kilde:'Trivselsmåling 2025/26, Undervisningsministeriet', url:'https://aarhus.dk/nyt/boern-og-unge/2026/juni-2026/trivslen-i-folkeskolen-stiger-igen' },
+    { titel:'Højtlæsning virker i alle aldre', tekst:'Selvom dit barn selv kan læse, giver fælles højtlæsning stadig sprogudvikling, nærvær og hygge. Det er aldrig "for sent" at fortsætte med det om aftenen.' },
+    { titel:'Flere faglokaler på vej', tekst:'Med Folkeskolens Kvalitetsprogram er der sendt over 3 milliarder kroner til landets kommuner til nye faglokaler — bedre køkkener til madkundskab og værksteder til håndværk og design.', kilde:'Undervisningsministeriet, januar 2026', url:'https://uvm.dk/aktuelt/nyheder/2026/januar/260104-regeringen-folkeskolen-skal-prioriteres-i-2026/' },
+    { titel:'Ros indsatsen, ikke kun resultatet', tekst:'"Du blev ved, selvom det var svært" betyder mere for et barns lyst til at lære end "Du er så dygtig". Det gør det trygt at kaste sig ud i noget nyt.' },
+    { titel:'Hurtigere hjælp, når det er svært', tekst:'En ny politisk aftale mellem regeringen og de øvrige folkeskolepartier skal sikre, at børn med mistrivsel eller højt fravær opdages og hjælpes hurtigere fremover.', kilde:'Undervisningsministeriet, januar 2026', url:'https://uvm.dk/aktuelt/nyheder/2026/januar/260115-ny-aftale-sikrer-elever-hurtigere-hjaelp-ved-mistrivsel-og-fravaer/' },
+    { titel:'Fejl er en del af at lære', tekst:'Spørg gerne ind til det, der var svært i dag — ikke kun det, der gik godt. Det viser barnet, at det er helt trygt at fejle undervejs.' },
+    { titel:'Flere valgfag, færre prøver', tekst:'Folkeskolens Kvalitetsprogram giver eleverne mere frihed i skoledagen — bl.a. flere valgfag, hvor eleverne selv er med til at bestemme indholdet, og færre obligatoriske prøver.', kilde:'Undervisningsministeriet', url:'https://uvm.dk/aktuelt/nyheder/2026/januar/260104-regeringen-folkeskolen-skal-prioriteres-i-2026/' },
+    { titel:'Fem minutter uden skærm', tekst:'Bare fem minutters daglig, skærmfri snak om skoledagen styrker barnets tryghed ved at dele — også de dage, hvor der ikke er noget "stort" at fortælle.' },
+    { titel:'Deltag i det, I kan', tekst:'Opbakning behøver ikke være stort: at møde op til en klassefest, følge med på en tur som forældre, eller bare kende dit barns klassekammeraters navne, styrker fællesskabet omkring klassen.' },
+    { titel:'Søvn og morgenmad tæller', tekst:'En god nats søvn og noget at spise inden skoledagen har stor betydning for koncentration og humør — ofte mere end selve indholdet i skoletasken.' },
+    { titel:'Skolebestyrelsen er også for dig', tekst:'Landsorganisationen Skole og Forældre opfordrer alle forældre til at engagere sig, hvor de kan — fra en enkelt forældremødeaften til at stille op til skolebestyrelsen.', url:'https://skole-foraeldre.dk' },
+    { titel:'Danmark er et forbillede i udlandet', tekst:'Tyske skoleledere har taget på studieture til danske skoler for at lære, hvordan man kan kombinere elevtrivsel med stærke fremtidskompetencer. En internationalt anerkendt ekspert i 21.-århundredes-kompetencer fremhæver Danmark som foregangsland.', kilde:'fobizz.com (tysk fagmedie)', url:'https://fobizz.com/en/innovation-meets-wellbeing-what-you-should-know-about-the-danish-school-system/' },
+    { titel:'Danske elever ligger over gennemsnittet', tekst:'I de internationale PISA-undersøgelser præsterer danske elever konsekvent over gennemsnittet i matematik, læsning og naturfag — og har gjort det siden år 2000.', kilde:'NCEE / OECD PISA', url:'https://ncee.org/denmark/' },
+    { titel:'Lærerne føler sig værdsatte', tekst:'Over 80 procent af de danske lærere oplever sig værdsat af både elever og forældre — en højere andel end gennemsnittet i OECD-landene.', kilde:'Expat Focus, med reference til OECD-data', url:'https://www.expatfocus.com/denmark/guide/denmark-education-and-schools' },
+    { titel:'Innovation får flere elever med', tekst:'En forskningsrapport fra skoler i Helsingør viser, at markant flere elever bliver aktive i timerne, når virkelighedsnære projekter kommer ind i undervisningen — også dem, der normalt ikke deltager så meget.', kilde:'Folkeskolen.dk', url:'https://www.folkeskolen.dk/rapport-saadan-aktiverer-laerere-elever-med-innovation/' },
+    { titel:'Praktisk vej gennem udskolingen', tekst:'Med den nye juniormesterlære kan elever i 8. og 9. klasse kombinere skoledage med praktikdage på en rigtig arbejdsplads. Mange kommuner har taget godt imod ordningen, og de første elever er allerede i gang.', kilde:'Undervisningsministeriet, januar 2026', url:'https://uvm.dk/aktuelt/nyheder/2026/januar/260104-regeringen-folkeskolen-skal-prioriteres-i-2026/' }
+  ];
+
+  function renderSkolelivVindue(){
+    return `
+      <div class="skoleliv-window">
+        <div class="skoleliv-head">
+          <span class="glance-eyebrow">Skoleliv &amp; engagement</span>
+        </div>
+        <div class="skoleliv-body" id="skoleliv-body"></div>
+        <div class="skoleliv-footer">
+          <div class="skoleliv-dots" id="skoleliv-dots"></div>
+          <a class="skoleliv-more" id="skoleliv-more" href="#" target="_blank" rel="noopener" style="visibility:hidden;">Læs mere →</a>
+        </div>
+      </div>`;
+  }
+
+  function initSkolelivVindue(){
+    const body = document.getElementById('skoleliv-body');
+    const dotsEl = document.getElementById('skoleliv-dots');
+    const moreLink = document.getElementById('skoleliv-more');
+    if(!body || !dotsEl){ clearInterval(skolelivTimer); skolelivTimer = null; return; }
+
+    function show(i){
+      skolelivIndex = (i + SKOLELIV_ITEMS.length) % SKOLELIV_ITEMS.length;
+      const item = SKOLELIV_ITEMS[skolelivIndex];
+      const kildeHtml = item.kilde ? `<p class="skoleliv-kilde">Kilde: ${esc(item.kilde)}</p>` : '';
+      body.innerHTML = `<p class="skoleliv-titel">${esc(item.titel)}</p><p class="skoleliv-tekst">${esc(item.tekst)}</p>${kildeHtml}`;
+      dotsEl.querySelectorAll('.skoleliv-dot').forEach((d,idx)=>d.classList.toggle('active', idx===skolelivIndex));
+      if(moreLink){
+        if(item.url){
+          moreLink.href = item.url;
+          moreLink.style.visibility = 'visible';
+        } else {
+          moreLink.style.visibility = 'hidden';
+        }
+      }
+    }
+    dotsEl.innerHTML = SKOLELIV_ITEMS.map((_,i)=>`<button type="button" class="skoleliv-dot" data-i="${i}" aria-label="Vis tip ${i+1}"></button>`).join('');
+    dotsEl.querySelectorAll('.skoleliv-dot').forEach(btn=>{
+      btn.addEventListener('click', ()=>{ show(parseInt(btn.dataset.i,10)); resetTimer(); });
+    });
+    function resetTimer(){
+      clearInterval(skolelivTimer);
+      skolelivTimer = setInterval(()=>show(skolelivIndex+1), 8000);
+    }
+    show(skolelivIndex);
+    resetTimer();
   }
 
   function renderOversigt(){
-    const monthsInOrder = [[2026,7],[2026,8],[2026,9],[2026,10],[2026,11],[2027,0],[2027,1],[2027,2],[2027,3],[2027,4],[2027,5]];
-    const cards = monthsInOrder.map(([y,m])=>monthCard(y,m)).join('');
     return `
-      <p class="section-intro">Velkommen til Årshjulet. Her er et hurtigt overblik over skoleåret 2026/27 — og genveje videre til resten af appen.</p>
 
-      <div class="nav-cards">
-        <button type="button" class="nav-card" style="--accent:var(--dansk)" data-goto="dansk">
-          <span class="eyebrow">Dansk</span>
-          <h4>Årsplan &amp; materiale</h4>
-          <p>Ugerne, kompetenceområderne og gratis undervisningsmateriale til danskfaget.</p>
-          <span class="arrow">→</span>
-        </button>
-        <button type="button" class="nav-card" style="--accent:var(--plum)" data-goto="tema">
-          <span class="eyebrow">Tema</span>
-          <h4>Rummet, Opfinder, Medie, Mad</h4>
-          <p>De fire faste forløb sammenkørt med Fælles Mål for 3. årgang.</p>
-          <span class="arrow">→</span>
-        </button>
-        <button type="button" class="nav-card" style="--accent:var(--gold)" data-goto="links">
-          <span class="eyebrow">Links</span>
-          <h4>Undervisningsmateriale</h4>
-          <p>Anbefalede materialer til alle fag, sorteret og klar til brug.</p>
-          <span class="arrow">→</span>
-        </button>
-        <button type="button" class="nav-card" style="--accent:var(--green)" data-goto="ideer">
-          <span class="eyebrow">Temaidéer</span>
-          <h4>Undervisningsidéer</h4>
-          <p>Simple, konkrete idéer til hvert af de fire forløb — klar til klassen.</p>
-          <span class="arrow">→</span>
-        </button>
-      </div>
+      ${renderUgensOverblik()}
 
-      <div class="cal-toolbar">
-        <h3>Skoleårets kalender</h3>
-        <button type="button" class="cal-toggle-all" id="cal-toggle-all" data-state="closed">Fold alle måneder ud</button>
-      </div>
-      <div class="cal-legend">
-        <span class="chip prep"><i></i>Forberedelse</span>
-        <span class="chip team"><i></i>Teamdag</span>
-        <span class="chip foraeldre"><i></i>Skole møder hjem</span>
-        <span class="chip ferie"><i></i>Ferie / fridag</span>
-        <span class="chip event"><i></i>Særlig skoledag</span>
-        <span class="chip moede"><i></i>Møde</span>
-        <span class="chip rotation"><i></i>Fast forløb (Rummet, Opfinder, Medie, Mad)</span>
-      </div>
-      <div class="cal-accordion" id="cal-accordion">${cards}</div>
-      <p class="cal-note">Klik på en måned for at folde den ud. Kalenderen er læst automatisk ud af jeres uploadede årskalender-PDF — enkelte dage kan være tolket forkert ved sammenklistret tekst i kilden. Sig til, hvis noget skal rettes.</p>
-      <p class="footnote">Bemærk: Fælles Mål forventes erstattet af nye fagplaner fra skoleåret 2027/2028 som led i Fagfornyelsen. Tjek altid emu.dk for det gældende grundlag i indeværende skoleår.</p>
+      ${renderSkolelivVindue()}
+
+      ${renderSecondaryTabsSlot()}
     `;
   }
 
-  function planRow(fagKey, r, kompList){
-    const maalField = kompList
-      ? `<select data-field="maal">${kompList.map(k=>`<option ${r.maal===k?'selected':''}>${k}</option>`).join('')}</select>`
-      : `<input type="text" data-field="maal" value="${esc(r.maal)}" placeholder="Fag + Fælles Mål-kobling">`;
-    const maalLabel = kompList ? 'Kompetenceområde' : 'Fag / Fælles Mål';
+  function renderAarshjulTab(){
+    const monthsInOrder = [[2026,7],[2026,8],[2026,9],[2026,10],[2026,11],[2027,0],[2027,1],[2027,2],[2027,3],[2027,4],[2027,5]];
+    const cards = monthsInOrder.map(([y,m])=>monthCard(y,m)).join('');
     return `
-      <tr data-id="${r.id}">
-        <td data-label="Uge"><input type="text" class="uge-badge" data-field="uge" value="${esc(r.uge)}" style="width:52px;text-align:center;"></td>
-        <td data-label="Periode"><input type="text" data-field="periode" value="${esc(r.periode)}" placeholder="fx Aug" style="width:60px;"></td>
-        <td data-label="Emne"><input type="text" data-field="emne" value="${esc(r.emne)}" placeholder="Emne / overskrift"></td>
-        <td data-label="Indhold"><textarea data-field="indhold" rows="2" placeholder="Indhold og aktiviteter">${esc(r.indhold)}</textarea></td>
-        <td data-label="${esc(maalLabel)}">${maalField}</td>
-        <td><button class="row-del" data-del="${r.id}" title="Slet uge">✕</button></td>
-      </tr>`;
+      ${renderSecondaryTabsSlot()}
+      <div class="aarshjul-section" style="margin-top:0; padding-top:0; border-top:none;">
+        <div class="cal-toolbar">
+          <h3 class="section-heading">Årshjulet</h3>
+          <button type="button" class="cal-toggle-all" id="cal-toggle-all" data-state="closed">Fold alle måneder ud</button>
+        </div>
+        <div class="cal-legend">
+          <span class="chip prep" title="Læreren forbereder undervisning denne dag — kan betyde andre tider end normalt."><i></i>Forberedelse</span>
+          <span class="chip team" title="Lærerteamet har fælles planlægningsdag."><i></i>Teamdag</span>
+          <span class="chip foraeldre" title="Skolen har en kontaktflade med hjemmet denne dag, fx forældresamtaler."><i></i>Skole møder hjem</span>
+          <span class="chip ferie" title="Ferie eller fridag — ingen almindelig undervisning."><i></i>Ferie / fridag</span>
+          <span class="chip event" title="Noget særligt sker på skolen denne dag — se detaljerne ved at holde musen over dagen i kalenderen."><i></i>Særlig skoledag</span>
+          <span class="chip moede" title="Internt lærermøde — påvirker normalt ikke jeres barns skoledag."><i></i>Møde</span>
+          <span class="chip rotation" title="En helt almindelig skoledag i ét af de fire faste forløb."><i></i>Fast forløb (Rummet, Opfinder, Medie, Mad)</span>
+        </div>
+        <div class="cal-accordion" id="cal-accordion">${cards}</div>
+      </div>
+    `;
   }
 
   function renderPlan(fagKey, label, kompList){
-    const rows = state[fagKey];
-    const bodyRows = rows.length
-      ? rows.sort((a,b)=>schoolWeekOrder(a.uge)-schoolWeekOrder(b.uge)).map(r=>planRow(fagKey,r,kompList)).join('')
-      : '';
     return `
-      <p class="section-intro">Årsplan for <strong>${label}</strong>. Klik i felterne for at redigere — alt gemmes automatisk.${kompList?' Kompetenceområde-feltet følger Fælles Måls fire områder for dansk.':' Angiv selv, hvilke fag og Fælles Mål temaet spiller sammen med.'}</p>
-      <input type="text" class="plan-search" id="plan-search-${fagKey}" placeholder="Søg efter uge, emne eller indhold …">
-      <table>
-        <thead><tr>
-          <th style="width:60px;">Uge</th><th style="width:70px;">Periode</th><th style="width:22%;">Emne</th>
-          <th>Indhold</th><th style="width:22%;">${kompList?'Kompetenceområde':'Fag / Fælles Mål'}</th><th></th>
-        </tr></thead>
-        <tbody id="tbody-${fagKey}">${bodyRows}</tbody>
-      </table>
-      ${rows.length===0?'<p class="empty">Ingen uger tilføjet endnu.</p>':''}
-      <div class="toolbar">
-        <button class="btn btn-primary" id="add-row-${fagKey}">+ Tilføj uge</button>
-      </div>
+      ${renderSecondaryTabsSlot()}
       ${fagKey==='dansk' ? renderDanskMaterialer() : ''}
     `;
   }
@@ -1279,7 +1811,8 @@
       { navn:'DR Skole – Dansk', url:'https://www.dr.dk/skole/dansk', gratis:'Gratis (public service)', tekst:'Gratis, offentligt finansierede forløb, hvor eleverne selv skal producere tekst, lyd og billede. At kunne formidle en idé forståeligt for andre er en øvelse i empati lige så meget som i grammatik.' },
       { navn:'Dansktip – Skriv i indskolingen', url:'https://dansktip.dk/', gratis:'Gratis', tekst:'Gratis skriveark og -forløb. Håndskrift, stavning og sætningsopbygning er håndværket bag alt det, eleverne en dag skal skrive selv — fra en seddel til mor til en ansøgning om mange år.' },
       { navn:'Grammatip', url:'https://www.grammatip.com/', gratis:'Betalt (skolelicens, gratis prøveperiode)', tekst:'Selvrettende opgaver i grammatik og stavning, bygget på Fælles Mål — god til at træne Fremstilling i mindre bidder, fx som en del af STAV-forløbet.' },
-      { navn:'CampStavning', url:'https://campstavning.dk/', gratis:'Betalt (skolelicens)', tekst:'Digitalt stave- og grammatikunivers til 3.-9. klasse fra Alinea, med retstavning, tegnsætning og sproglig viden — kan understøtte Fremstilling i STAV-forløbet.' }
+      { navn:'CampStavning', url:'https://campstavning.dk/', gratis:'Betalt (skolelicens)', tekst:'Digitalt stave- og grammatikunivers til 3.-9. klasse fra Alinea, med retstavning, tegnsætning og sproglig viden — kan understøtte Fremstilling i STAV-forløbet.' },
+      { navn:'Indidansk', url:'https://indidansk.dk/', gratis:'Gratis (Copydan-aftale til undervisningsbrug)', tekst:'Undervisningsmateriale til dansk, bl.a. det kendte "analysehjulet" til tekstanalyse.' }
     ]},
     { komp:'Fortolkning', items:[
       { navn:'Litteratursiden – Børnebøger', url:'https://litteratursiden.dk/boerneboeger', gratis:'Gratis', tekst:'Gratis anmeldelser og boglister fra bibliotekernes egen litteratursite. At møde andres liv gennem en historie — glæde, sorg, mod — er en af de mest direkte veje til at forstå sit eget. Den rette bog i hånden kan gøre hele forskellen for om et barn bliver ved med at læse.' }
@@ -1291,35 +1824,57 @@
     ]}
   ];
 
+  let danskAktivKomp = 0;
+  const KOMP_META = [
+    { icon:'📖', farve:'var(--tema)' },
+    { icon:'✍️', farve:'var(--dansk)' },
+    { icon:'🔍', farve:'var(--plum)' },
+    { icon:'💬', farve:'var(--green)' }
+  ];
+
   function renderDanskMaterialer(){
-    const sections = DANSK_MATERIALER.map((sec,i)=>{
-      const sortedItems = [...sec.items].sort((a,b)=>a.navn.localeCompare(b.navn,'da'));
-      const cards = sortedItems.map(m=>`
-        <div class="material-card">
-          <a class="go" href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.navn)} →</a>
-          <span class="gratis">${esc(m.gratis)}</span>
-          <p>${esc(m.tekst)}</p>
-        </div>`).join('');
-      return `
-        <div class="fag-section" data-fag-idx="${i}">
-          <button type="button" class="fag-section-head" aria-expanded="false">
-            <span class="left">
-              <span class="dot" style="background:var(--dansk)"></span>
-              <h4>${esc(sec.komp)}</h4>
-              <span class="count">${sec.items.length} link${sec.items.length===1?'':'s'}</span>
-            </span>
-            <span class="chev">▾</span>
-          </button>
-          <div class="material-grid">${cards}</div>
-        </div>`;
+    const pills = DANSK_MATERIALER.map((sec,i)=>{
+      const meta = KOMP_META[i] || KOMP_META[0];
+      const active = i===danskAktivKomp;
+      return `<button type="button" class="komp-pill${active?' active':''}" data-komp-idx="${i}" style="--pillcol:${meta.farve}">
+        <span class="komp-pill-icon">${meta.icon}</span>${esc(sec.komp)}
+        <span class="komp-pill-count">${sec.items.length}</span>
+      </button>`;
     }).join('');
+
+    const activeSec = DANSK_MATERIALER[danskAktivKomp];
+    const sortedItems = [...activeSec.items].sort((a,b)=>a.navn.localeCompare(b.navn,'da'));
+    const cards = sortedItems.map(m=>`
+      <div class="material-card">
+        <a class="go" href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.navn)} →</a>
+        <span class="gratis">${esc(m.gratis)}</span>
+        <p>${esc(m.tekst)}</p>
+      </div>`).join('');
+
     return `
-      <div class="materials-wrap" style="margin-top:28px; padding-top:22px; border-top:2px dashed rgba(35,44,61,0.15);">
-        <div class="materials-head">
-          <h3>Undervisningsmateriale til dansk</h3>
-          <p class="section-intro" style="margin-top:4px;">Kategoriseret efter danskfagets fire kompetenceområder fra Fælles Mål. Klik på et kompetenceområde for at folde linkene ud. De fleste er gratis; et par betalte skoleportaler (med adgang via Københavns Kommune) er også med og tydeligt mærket.</p>
+      <div class="featured-links-box">
+        <h3 class="section-heading">Vigtige links</h3>
+        <div class="featured-links-grid">
+          <a class="featured-link-card" href="https://campstavning.dk/" target="_blank" rel="noopener">
+            <span class="gratis">Betalt (skolelicens)</span>
+            <span class="flc-title">CampStavning →</span>
+            <p>Digitalt stave- og grammatikunivers til 3.-9. klasse fra Alinea.</p>
+          </a>
+          <a class="featured-link-card" href="https://www.grammatip.com/" target="_blank" rel="noopener">
+            <span class="gratis">Betalt (skolelicens, gratis prøveperiode)</span>
+            <span class="flc-title">Grammatip →</span>
+            <p>Selvrettende opgaver i grammatik og stavning, bygget på Fælles Mål.</p>
+          </a>
+          <a class="featured-link-card" href="https://dansk3-6.gyldendal.dk/" target="_blank" rel="noopener">
+            <span class="gratis">Betalt (Københavns Kommunes skolelicens)</span>
+            <span class="flc-title">Gyldendal – dansk →</span>
+            <p>Fagportal med tekster og læseforløb til netop 3. årgang. Kræver login med @undervisning.kk.dk.</p>
+          </a>
         </div>
-        <div class="materials-accordion">${sections}</div>
+      </div>
+      <div class="komp-browser">
+        <div class="komp-pills">${pills}</div>
+        <div class="material-grid komp-content" id="komp-content" style="--komp-accent:${(KOMP_META[danskAktivKomp]||KOMP_META[0]).farve}">${cards}</div>
       </div>
     `;
   }
@@ -1344,16 +1899,6 @@
         { navn:'Gangetabeller.dk', url:'https://www.gangetabeller.dk/', forloeb:['Mad'], gratis:'Gratis', tekst:'Øveside til tabeller og regning — kan bruges når eleverne vejer, måler og omregner mængder i opskrifter.' },
         { navn:'Gyldendal – matematik fagportal (0.-3. kl.)', url:'https://matematik0-3.gyldendal.dk/', forloeb:[], gratis:'Betalt (Københavns Kommunes skolelicens)', tekst:'Indkøbt fagportal, der dækker Fælles Mål i faget for netop 3. årgang. Kræver login med @undervisning.kk.dk.' },
         { navn:'Alinea – CampMat matematik (1.-6. kl.)', url:'https://campmat.alinea.dk/Login', forloeb:[], gratis:'Betalt (Københavns Kommunes skolelicens)', tekst:'Digitalt træningsunivers i matematik. Kræver login med @undervisning.kk.dk.' }
-      ]
-    },
-    {
-      fag:'Dansk', farve:'var(--dansk)',
-      items:[
-        { navn:'DR Skole – Dansk', url:'https://www.dr.dk/skole/dansk', forloeb:['Rummet','Medie','Mad'], gratis:'Gratis (public service)', tekst:'Bred samling af indskolings- og mellemtrinsforløb til Fremstilling og Kommunikation, bygget på Fælles Mål.' },
-        { navn:'Grammatip', url:'https://www.grammatip.com/', forloeb:[], gratis:'Betalt (skolelicens, gratis prøveperiode)', tekst:'Selvrettende opgaver i grammatik og stavning, bygget på Fælles Mål — god til at træne Fremstilling i mindre bidder, fx som en del af STAV-forløbet.' },
-        { navn:'CampStavning', url:'https://campstavning.dk/', forloeb:[], gratis:'Betalt (skolelicens)', tekst:'Digitalt stave- og grammatikunivers til 3.-9. klasse fra Alinea, med retstavning, tegnsætning og sproglig viden — kan understøtte Fremstilling i STAV-forløbet.' },
-        { navn:'Gyldendal – dansk fagportal (3.-6. kl.)', url:'https://dansk3-6.gyldendal.dk/', forloeb:[], gratis:'Betalt (Københavns Kommunes skolelicens)', tekst:'Indkøbt fagportal, der dækker Fælles Mål i faget for netop 3. årgang. Kræver login med @undervisning.kk.dk.' },
-        { navn:'Alinea – Gorilla dansk (3.-6. kl.)', url:'https://gorilla.fagportal.alinea.dk/', forloeb:[], gratis:'Betalt (Københavns Kommunes skolelicens)', tekst:'Supplerende dansk-portal med forløb til Læsning, Fremstilling, Fortolkning og Kommunikation. Kræver login med @undervisning.kk.dk.' }
       ]
     },
     {
@@ -1440,7 +1985,125 @@
   }
 
   function renderLinks(){
-    return renderMaterials();
+    return renderSecondaryTabsSlot() + renderMaterials();
+  }
+
+  // ===== Læringsgenerator =====
+  // Bygget på grundprincipperne i projektbaseret læring (PBL): autentiske problemer/spørgsmål,
+  // undersøgende og skabende arbejde, elevindflydelse, samarbejde, offentligt produkt til et
+  // reelt publikum, samt løbende refleksion og feedback undervejs.
+  const PBL_TEMPLATES = [
+    { type:'undersoegende', titel:'Undersøg selv', pbl:'Retningsgivende spørgsmål',
+      tekst:e=>`Lad eleverne selv formulere et spørgsmål om ${e} og indsamle informationer eller data, der kan besvare det.`,
+      komp:['Undersøgelse'] },
+    { type:'kilde', titel:'Spørg en ekspert', pbl:'Autentisk kilde',
+      tekst:e=>`Eleverne interviewer nogen, der ved noget om ${e} i virkeligheden — en forælder, en fagperson eller et lokalt sted — og bygger videre på svarene.`,
+      komp:['Kommunikation'] },
+    { type:'produkt', titel:'Byg og vis', pbl:'Offentligt produkt',
+      tekst:e=>`Eleverne designer og bygger en model, plakat eller prototype, der viser deres forståelse af ${e}, og som andre klasser eller forældre kan se og forholde sig til.`,
+      komp:['Fremstilling','Design'] },
+    { type:'formidling', titel:'Fortæl videre', pbl:'Autentisk modtager',
+      tekst:e=>`Eleverne laver en kort video, podcast eller udstilling om ${e}, der formidler det, de har lært, til et publikum uden for klassen.`,
+      komp:['Kommunikation'] },
+    { type:'problem', titel:'Løs et problem', pbl:'Autentisk problem',
+      tekst:e=>`Eleverne arbejder i grupper om at løse et konkret problem, der handler om ${e}, og præsenterer deres løsningsforslag for resten af klassen.`,
+      komp:['Innovation og entreprenørskab'] },
+    { type:'valg', titel:'Vælg din vinkel', pbl:'Elevindflydelse',
+      tekst:e=>`Klassen drøfter, hvorfor ${e} er relevant i virkeligheden, og hver gruppe vælger selv en vinkel på emnet at fordybe sig i og formidle videre.`,
+      komp:['Kommunikation'] },
+    { type:'refleksion', titel:'Logbog undervejs', pbl:'Refleksion',
+      tekst:e=>`Eleverne fører en kort logbog, mens de arbejder med ${e}, hvor de noterer, hvad de har lært, og hvad de stadig undrer sig over.`,
+      komp:['Undersøgelse'] },
+    { type:'kritik', titel:'Feedback og finpuds', pbl:'Kritik og revision',
+      tekst:e=>`Eleverne giver hinanden feedback undervejs i arbejdet med ${e} og justerer deres produkt, før det vises frem.`,
+      komp:['Fremstilling'] },
+    { type:'sammenligning', titel:'Sammenlign og undr dig', pbl:'Sustained inquiry',
+      tekst:e=>`Eleverne sammenligner ${e} med noget, de kender i forvejen, og undersøger over flere dage, hvad ligheder og forskelle fortæller dem.`,
+      komp:['Undersøgelse'] },
+    { type:'tidslinje', titel:'Byg en tidslinje', pbl:'Nøgleviden og forståelse',
+      tekst:e=>`Eleverne kortlægger ${e} som en tidslinje eller et forløb med flere trin, og forklarer mundtligt, hvad der sker hvornår og hvorfor.`,
+      komp:['Kommunikation'] },
+    { type:'spil', titel:'Lav et spil', pbl:'Skabende arbejde',
+      tekst:e=>`Eleverne udvikler et brætspil, kortspil eller en quiz om ${e}, som en anden klasse efterfølgende skal prøve at spille og lære af.`,
+      komp:['Fremstilling'] },
+    { type:'lokalsamfund', titel:'Gør en forskel lokalt', pbl:'Reel værdi for andre',
+      tekst:e=>`Eleverne undersøger, hvordan ${e} hænger sammen med noget i deres eget lokalområde, og foreslår en konkret idé, der kunne gøre en forskel der.`,
+      komp:['Innovation og entreprenørskab'] }
+  ];
+
+  const FAG_KEYWORDS = {
+    'Dansk': ['dansk','bog','læsning','læse','tekst','digt','fortælling','skriv','eventyr','ord','roman','forfatter','grammatik','stavning'],
+    'Matematik': ['matematik','tal','regn','geometri','måling','brøk','procent','statistik','algebra','form','areal'],
+    'Natur/teknologi': ['natur','dyr','plante','teknologi','rummet','vejr','miljø','energi','vand','krop','sundhed','klima','univers','planet','kemi','fysik','biologi'],
+    'Engelsk': ['engelsk','english','sprog'],
+    'Idræt': ['idræt','sport','bevægelse','løb','bold','gymnastik','svømning'],
+    'Musik': ['musik','sang','instrument','rytme','melodi','node'],
+    'Billedkunst': ['billede','kunst','tegn','male','farve','skulptur'],
+    'Håndværk og design': ['håndværk','design','byg','konstruer','værksted','materiale','symaskine','træ'],
+    'Historie': ['historie','vikinger','fortid','krig','konge','middelalder','antik','egypten','opdagelse'],
+    'Kristendomskundskab': ['religion','tro','kristendom','gud','bibel','højtid','islam','jødedom','buddhisme'],
+    'Geografi': ['geografi','land','kontinent','by','kort','befolkning','klode'],
+    'Samfundsfag': ['samfund','politik','demokrati','økonomi','love','valg','medier']
+  };
+
+  const FAG_LINKS = {
+    'Dansk': 'https://www.dr.dk/skole/dansk',
+    'Matematik': 'https://www.dr.dk/skole/matematik/indskoling',
+    'Natur/teknologi': 'https://www.dr.dk/skole/natur-og-teknologi',
+    'Engelsk': 'https://www.digipuzzle.net/dk/skolespil/',
+    'Håndværk og design': 'https://www.dr.dk/skole/haandvaerk-og-design',
+    'Kristendomskundskab': 'https://www.dr.dk/skole/kristendomskundskab',
+    'Billedkunst': 'https://www.smk.dk/section/undervisning/',
+    'Historie': 'https://www.dr.dk/skole',
+    'Idræt': 'https://www.dr.dk/skole',
+    'Musik': 'https://www.dr.dk/skole',
+    'Geografi': 'https://www.dr.dk/skole',
+    'Samfundsfag': 'https://www.dr.dk/skole',
+    'Tværfagligt': 'https://emu.dk/grundskole'
+  };
+
+  function detectFag(text){
+    const lower = text.toLowerCase();
+    for(const [fag, words] of Object.entries(FAG_KEYWORDS)){
+      if(words.some(w=>lower.includes(w))) return fag;
+    }
+    return null;
+  }
+
+  function generateLaeringsIdeer(emneRaw){
+    const emne = emneRaw.trim();
+    const fag = detectFag(emne) || 'Tværfagligt';
+    const shuffled = [...PBL_TEMPLATES].sort(()=>Math.random()-0.5);
+    const picked = [];
+    const usedTypes = new Set();
+    shuffled.forEach(t=>{
+      if(picked.length>=4 || usedTypes.has(t.type)) return;
+      usedTypes.add(t.type);
+      picked.push(t);
+    });
+    const emneSearchUrl = 'https://da.wikipedia.org/wiki/Special:Search?search=' + encodeURIComponent(emne);
+    return picked.map(t=>({
+      titel: t.titel,
+      tekst: t.tekst(emne),
+      pbl: t.pbl,
+      fag: fag,
+      komp: t.komp.join(' · '),
+      fagUrl: FAG_LINKS[fag] || FAG_LINKS['Tværfagligt'],
+      emneUrl: emneSearchUrl
+    }));
+  }
+
+  function renderLaeringsgenerator(){
+    return `
+      <div class="laeringsgen-box">
+        <h3 class="section-heading">Læringsgenerator</h3>
+        <p class="admin-hint">Skriv et emne, tema eller en færdighed, og få 3-4 forslag til projektbaserede læringsidéer — koblet til Fælles Mål og bygget på principper fra projektbaseret læring (PBL): autentiske problemer, undersøgende arbejde, elevindflydelse og et produkt til et reelt publikum. Genkender emnet på tværs af 12 fag, og hvert forslag linker videre til fagligt materiale samt et opslag om selve emnet.</p>
+        <div class="laeringsgen-input-row">
+          <input type="text" id="laeringsgen-input" placeholder="Fx &quot;vikingetiden&quot;, &quot;brøker&quot; eller &quot;at samarbejde&quot;">
+          <button type="button" class="btn btn-primary" id="laeringsgen-btn">Generér idéer</button>
+        </div>
+        <div id="laeringsgen-results"></div>
+      </div>`;
   }
 
   function renderIdeer(){
@@ -1458,6 +2121,8 @@
         </div>`;
     }).join('');
     return `
+      ${renderSecondaryTabsSlot()}
+      ${renderLaeringsgenerator()}
       <p class="section-intro">Simple undervisningsidéer til de fire faste forløb — hver idé er sammenholdt med et af de Fælles Mål, der står listet under Tema-fanen.</p>
       ${sections}
       <p class="footnote">Idéerne er tænkt som lette at gå til uden meget forberedelse. Brug dem som de er, eller som afsæt til jeres egne variationer.</p>
@@ -1465,6 +2130,47 @@
   }
 
   function bindEvents(){
+    initSkolelivVindue();
+    initTrivselRotator();
+
+    // Dansk-fanens fag-pille-vælger (ét tryk skifter kategori, ingen fold-ud nødvendig)
+    document.querySelectorAll('.komp-pill').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        danskAktivKomp = parseInt(btn.dataset.kompIdx, 10);
+        render();
+      });
+    });
+    bindSecondaryTabs();
+
+    // Læringsgenerator (Temaidéer tab)
+    const laeringsBtn = document.getElementById('laeringsgen-btn');
+    const laeringsInput = document.getElementById('laeringsgen-input');
+    if(laeringsBtn && laeringsInput){
+      const runGenerator = ()=>{
+        const val = laeringsInput.value.trim();
+        const results = document.getElementById('laeringsgen-results');
+        if(!val){
+          results.innerHTML = '<p class="admin-hint" style="margin-top:12px;">Skriv et emne, tema eller en færdighed i feltet ovenfor.</p>';
+          return;
+        }
+        const ideer = generateLaeringsIdeer(val);
+        results.innerHTML = `<div class="idea-grid" style="margin-top:16px;">${ideer.map(i=>`
+          <div class="idea-card">
+            <span class="fag-tag">${esc(i.fag)}</span>
+            <span class="fag-tag" style="background:var(--gold-soft); color:#7A5A15;">PBL: ${esc(i.pbl)}</span>
+            <h3>${esc(i.titel)}</h3>
+            <p>${esc(i.tekst)}</p>
+            <p style="font-family:'Space Mono',monospace; font-size:0.7rem; color:var(--ink-soft); margin-top:8px;">${esc(i.komp)}</p>
+            <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:10px; padding-top:10px; border-top:1px dashed rgba(35,44,61,0.15);">
+              <a href="${esc(i.fagUrl)}" target="_blank" rel="noopener" style="font-size:0.78rem; font-weight:600; color:var(--dansk);">Materiale om ${esc(i.fag)} →</a>
+              <a href="${esc(i.emneUrl)}" target="_blank" rel="noopener" style="font-size:0.78rem; font-weight:600; color:var(--dansk);">Opslag om emnet →</a>
+            </div>
+          </div>`).join('')}</div>`;
+      };
+      laeringsBtn.addEventListener('click', runGenerator);
+      laeringsInput.addEventListener('keydown', e=>{ if(e.key==='Enter') runGenerator(); });
+    }
+
     // navigation cards (Oversigt tab)
     document.querySelectorAll('.nav-card').forEach(card=>{
       card.addEventListener('click', ()=>goToTab(card.dataset.goto));
@@ -1509,57 +2215,6 @@
       });
     }
 
-    // plan tables
-    ['dansk','tema'].forEach(fagKey=>{
-      const tbody = document.getElementById('tbody-'+fagKey);
-      if(tbody){
-        tbody.addEventListener('change', e=>{
-          const tr = e.target.closest('tr'); if(!tr) return;
-          const id = tr.dataset.id;
-          const row = state[fagKey].find(r=>r.id===id);
-          const field = e.target.dataset.field;
-          if(!field) return;
-          row[field] = e.target.value;
-          queueSave(STORE[fagKey], state[fagKey]);
-        });
-        tbody.addEventListener('click', e=>{
-          const delId = e.target.dataset.del;
-          if(delId){
-            const idx = state[fagKey].findIndex(r=>r.id===delId);
-            const removed = state[fagKey][idx];
-            state[fagKey] = state[fagKey].filter(r=>r.id!==delId);
-            queueSave(STORE[fagKey], state[fagKey], {silent:true});
-            render();
-            showToast('Uge slettet', {
-              actionLabel:'Fortryd',
-              onAction: ()=>{
-                state[fagKey].splice(idx, 0, removed);
-                queueSave(STORE[fagKey], state[fagKey], {silent:true});
-                render();
-              }
-            });
-          }
-        });
-      }
-      const addBtn = document.getElementById('add-row-'+fagKey);
-      if(addBtn) addBtn.addEventListener('click', ()=>{
-        state[fagKey].push({id:uid(), uge:'', periode:'', emne:'', indhold:'', maal: fagKey==='dansk'?KOMP_DANSK[0]:''});
-        queueSave(STORE[fagKey], state[fagKey]);
-        render();
-      });
-      const searchInput = document.getElementById('plan-search-'+fagKey);
-      if(searchInput){
-        searchInput.addEventListener('input', ()=>{
-          const q = searchInput.value.trim().toLowerCase();
-          const tbodyEl = document.getElementById('tbody-'+fagKey);
-          if(!tbodyEl) return;
-          tbodyEl.querySelectorAll('tr').forEach(tr=>{
-            const hit = !q || tr.textContent.toLowerCase().includes(q);
-            tr.classList.toggle('row-hidden', !hit);
-          });
-        });
-      }
-    });
   }
 
   init();
