@@ -356,10 +356,11 @@
   .aarshjul-section{
     margin-top:30px; padding-top:24px; border-top:2px dashed rgba(35,44,61,0.15);
   }
-  .glance-row{ display:grid; grid-template-columns:repeat(auto-fit, minmax(230px,1fr)); gap:14px; margin:22px 0 6px; }
+  .glance-row{ display:grid; grid-template-columns:repeat(auto-fit, minmax(230px,1fr)); gap:14px; margin:22px 0 6px; align-items:stretch; }
   .glance-card{
     background:var(--paper-card); border:1.5px solid rgba(35,44,61,0.1); border-radius:12px;
     padding:16px 18px; box-shadow:0 2px 8px rgba(35,44,61,0.05);
+    min-height:280px; display:flex; flex-direction:column;
   }
   .glance-eyebrow{
     font-family:'Space Mono',monospace; font-size:0.66rem; text-transform:uppercase; letter-spacing:0.06em;
@@ -392,12 +393,14 @@
     padding:20px 22px; margin:24px 0 30px;
   }
   .skoleliv-head{ margin-bottom:10px; }
-  .skoleliv-body{ min-height:98px; }
+  .skoleliv-body{ min-height:130px; }
   .skoleliv-titel{ font-family:'Fraunces',serif; font-weight:600; font-size:1.15rem; color:var(--ink); margin:0 0 6px; }
   .skoleliv-tekst{ font-size:0.9rem; color:var(--ink); line-height:1.55; margin:0; max-width:640px; }
   .skoleliv-kilde{ font-family:'Space Mono',monospace; font-size:0.68rem; color:var(--ink-soft); margin:8px 0 0; }
   .skoleliv-footer{ display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:14px; }
   .skoleliv-dots{ display:flex; gap:6px; }
+  .trivsel-body{ min-height:150px; }
+  .trivsel-dots{ display:flex; gap:6px; margin-top:10px; }
   .skoleliv-dot{
     width:8px; height:8px; border-radius:50%; border:none; background:rgba(62,102,80,0.25); cursor:pointer; padding:0;
   }
@@ -468,7 +471,7 @@
     padding-left:14px;
   }
   @keyframes komp-fade-in{ from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:translateY(0);} }
-  @media (max-width:640px){
+  @media (max-width:720px){
     .komp-pills{ flex-wrap:nowrap; overflow-x:auto; padding-bottom:12px; -webkit-overflow-scrolling:touch; }
     .komp-pill{ flex-shrink:0; }
     .komp-content{ border-left:none; padding-left:0; border-top:3px solid var(--komp-accent, var(--dansk)); padding-top:14px; }
@@ -626,7 +629,7 @@
   .error-msg{background:#F4DCDA; color:#7A2A25; padding:10px 14px; border-radius:7px; font-size:0.85rem; margin-top:10px;}
   .bottom-nav{ display:none; }
 
-  @media (max-width:640px){
+  @media (max-width:720px){
     .app{padding:18px 14px 90px;}
     .page{padding:22px 16px 26px 16px;}
     .hero h1{font-size:1.5rem;}
@@ -1720,17 +1723,17 @@
   let skolelivIndex = 0;
   let skolelivTimer = null;
   const SKOLELIV_ITEMS = [
-    { titel:'Spørg specifikt, ikke bredt', tekst:'"Hvordan var skolen?" er svært at svare på. Prøv i stedet "Hvem sad du ved siden af i dag?" eller "Hvad lo I af i frikvarteret?" — konkrete spørgsmål åbner samtalen langt bedre.' },
+    { titel:'Spørg specifikt, ikke bredt', tekst:'"Hvordan var skolen?" er svært at svare på. Prøv i stedet "Hvem sad du ved siden af i dag?" eller "Hvad lo I af i frikvarteret?" — konkrete spørgsmål åbner samtalen langt bedre.', kilde:'Børns Vilkår', url:'https://fagunivers.bornsvilkar.dk/wp-content/uploads/2025/10/Pixiguide-til-elevsamtalen.pdf' },
     { titel:'Trivslen stiger igen', tekst:'Den nationale trivselsmåling viser fremgang tredje år i træk — landsgennemsnittet ligger nu på 88,1 procent af eleverne i god trivsel, en klar vending efter flere svære år.', kilde:'Trivselsmåling 2025/26, Undervisningsministeriet', url:'https://aarhus.dk/nyt/boern-og-unge/2026/juni-2026/trivslen-i-folkeskolen-stiger-igen' },
-    { titel:'Højtlæsning virker i alle aldre', tekst:'Selvom dit barn selv kan læse, giver fælles højtlæsning stadig sprogudvikling, nærvær og hygge. Det er aldrig "for sent" at fortsætte med det om aftenen.' },
+    { titel:'Højtlæsning virker i alle aldre', tekst:'Selvom dit barn selv kan læse, giver fælles højtlæsning stadig sprogudvikling, nærvær og hygge. Det er aldrig "for sent" at fortsætte med det om aftenen.', kilde:'Videnskab.dk', url:'https://videnskab.dk/kultur-samfund/laes-med-boernene-selv-efter-de-kan-laese-selv/' },
     { titel:'Flere faglokaler på vej', tekst:'Med Folkeskolens Kvalitetsprogram er der sendt over 3 milliarder kroner til landets kommuner til nye faglokaler — bedre køkkener til madkundskab og værksteder til håndværk og design.', kilde:'Undervisningsministeriet, januar 2026', url:'https://uvm.dk/aktuelt/nyheder/2026/januar/260104-regeringen-folkeskolen-skal-prioriteres-i-2026/' },
-    { titel:'Ros indsatsen, ikke kun resultatet', tekst:'"Du blev ved, selvom det var svært" betyder mere for et barns lyst til at lære end "Du er så dygtig". Det gør det trygt at kaste sig ud i noget nyt.' },
+    { titel:'Ros indsatsen, ikke kun resultatet', tekst:'"Du blev ved, selvom det var svært" betyder mere for et barns lyst til at lære end "Du er så dygtig". Det gør det trygt at kaste sig ud i noget nyt.', kilde:'Red Barnet', url:'https://skole.redbarnet.dk/boerns-rettigheder/alle-sammen/' },
     { titel:'Hurtigere hjælp, når det er svært', tekst:'En ny politisk aftale mellem regeringen og de øvrige folkeskolepartier skal sikre, at børn med mistrivsel eller højt fravær opdages og hjælpes hurtigere fremover.', kilde:'Undervisningsministeriet, januar 2026', url:'https://uvm.dk/aktuelt/nyheder/2026/januar/260115-ny-aftale-sikrer-elever-hurtigere-hjaelp-ved-mistrivsel-og-fravaer/' },
-    { titel:'Fejl er en del af at lære', tekst:'Spørg gerne ind til det, der var svært i dag — ikke kun det, der gik godt. Det viser barnet, at det er helt trygt at fejle undervejs.' },
+    { titel:'Fejl er en del af at lære', tekst:'Spørg gerne ind til det, der var svært i dag — ikke kun det, der gik godt. Det viser barnet, at det er helt trygt at fejle undervejs.', kilde:'Børns Vilkår', url:'https://bornsvilkar.dk/' },
     { titel:'Flere valgfag, færre prøver', tekst:'Folkeskolens Kvalitetsprogram giver eleverne mere frihed i skoledagen — bl.a. flere valgfag, hvor eleverne selv er med til at bestemme indholdet, og færre obligatoriske prøver.', kilde:'Undervisningsministeriet', url:'https://uvm.dk/aktuelt/nyheder/2026/januar/260104-regeringen-folkeskolen-skal-prioriteres-i-2026/' },
-    { titel:'Fem minutter uden skærm', tekst:'Bare fem minutters daglig, skærmfri snak om skoledagen styrker barnets tryghed ved at dele — også de dage, hvor der ikke er noget "stort" at fortælle.' },
-    { titel:'Deltag i det, I kan', tekst:'Opbakning behøver ikke være stort: at møde op til en klassefest, følge med på en tur som forældre, eller bare kende dit barns klassekammeraters navne, styrker fællesskabet omkring klassen.' },
-    { titel:'Søvn og morgenmad tæller', tekst:'En god nats søvn og noget at spise inden skoledagen har stor betydning for koncentration og humør — ofte mere end selve indholdet i skoletasken.' },
+    { titel:'Fem minutter uden skærm', tekst:'Bare fem minutters daglig, skærmfri snak om skoledagen styrker barnets tryghed ved at dele — også de dage, hvor der ikke er noget "stort" at fortælle.', kilde:'Medierådet for Børn og Unge', url:'https://medieraadet.dk/' },
+    { titel:'Deltag i det, I kan', tekst:'Opbakning behøver ikke være stort: at møde op til en klassefest, følge med på en tur som forældre, eller bare kende dit barns klassekammeraters navne, styrker fællesskabet omkring klassen.', kilde:'Skole og Forældre', url:'https://skole-foraeldre.dk' },
+    { titel:'Søvn og morgenmad tæller', tekst:'En god nats søvn og noget at spise inden skoledagen har stor betydning for koncentration og humør — ofte mere end selve indholdet i skoletasken.', kilde:'Sundhedsstyrelsen', url:'https://www.sst.dk/vidensbase/forebyggelse/anbefalinger-for-soevnlaengde' },
     { titel:'Skolebestyrelsen er også for dig', tekst:'Landsorganisationen Skole og Forældre opfordrer alle forældre til at engagere sig, hvor de kan — fra en enkelt forældremødeaften til at stille op til skolebestyrelsen.', url:'https://skole-foraeldre.dk' },
     { titel:'Danmark er et forbillede i udlandet', tekst:'Tyske skoleledere har taget på studieture til danske skoler for at lære, hvordan man kan kombinere elevtrivsel med stærke fremtidskompetencer. En internationalt anerkendt ekspert i 21.-århundredes-kompetencer fremhæver Danmark som foregangsland.', kilde:'fobizz.com (tysk fagmedie)', url:'https://fobizz.com/en/innovation-meets-wellbeing-what-you-should-know-about-the-danish-school-system/' },
     { titel:'Danske elever ligger over gennemsnittet', tekst:'I de internationale PISA-undersøgelser præsterer danske elever konsekvent over gennemsnittet i matematik, læsning og naturfag — og har gjort det siden år 2000.', kilde:'NCEE / OECD PISA', url:'https://ncee.org/denmark/' },
