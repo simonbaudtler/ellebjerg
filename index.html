@@ -366,6 +366,15 @@
     color:var(--ink-soft); font-weight:700; display:block; margin-bottom:8px;
   }
   .glance-title{ font-family:'Fraunces',serif; font-weight:600; font-size:1.05rem; margin:0 0 4px; }
+  .trip-browse-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; }
+  .trip-browse-btns{ display:flex; gap:6px; }
+  .trip-browse-btn{
+    width:26px; height:26px; border-radius:50%; border:1.5px solid rgba(35,44,61,0.2);
+    background:var(--paper-card); color:var(--ink); cursor:pointer; font-size:0.85rem; line-height:1;
+    display:flex; align-items:center; justify-content:center; transition:background .15s ease;
+  }
+  .trip-browse-btn:hover:not(:disabled){ background:var(--dansk); color:#fff; border-color:var(--dansk); }
+  .trip-browse-btn:disabled{ opacity:0.3; cursor:default; }
   .glance-detail{ font-size:0.85rem; color:var(--ink); line-height:1.5; margin:0 0 3px; }
   .week-strip{ display:flex; gap:8px; margin-bottom:10px; }
   .week-strip-day{ display:flex; flex-direction:column; align-items:center; gap:5px; flex:1; }
@@ -1542,6 +1551,12 @@
     withDates.sort((a,b)=>a._d-b._d);
     return withDates[0] || null;
   }
+  function getAlleTureKronologisk(){
+    const withDates = state.ture.map(t=>({...t, _d:parseDanishDate(t.dato)})).filter(t=>t._d);
+    withDates.sort((a,b)=>a._d-b._d);
+    return withDates;
+  }
+  let tripBrowseIndex = null;
   function parseUgeRange(ugeStr){
     const parts = String(ugeStr).split(/[–-]/).map(s=>parseInt(s,10)).filter(n=>!isNaN(n));
     if(parts.length===0) return null;
@@ -1623,16 +1638,29 @@
         ${lektieBlock}
       </div>`;
 
-    const tripCard = nextTrip ? `
+    const alleTure = getAlleTureKronologisk();
+    if(tripBrowseIndex===null){
+      const nextIdx = nextTrip ? alleTure.findIndex(t=>t.id===nextTrip.id) : -1;
+      tripBrowseIndex = nextIdx>=0 ? nextIdx : 0;
+    }
+    if(tripBrowseIndex>=alleTure.length) tripBrowseIndex = alleTure.length-1;
+    const visTur = alleTure[tripBrowseIndex] || null;
+    const tripCard = visTur ? `
       <div class="glance-card">
-        <span class="glance-eyebrow">Næste tur</span>
-        <p class="glance-title">${esc(nextTrip.navn)}</p>
-        <p class="glance-detail">${esc(nextTrip.dato)} · ${esc(nextTrip.klasse)}</p>
-        <p class="glance-detail">${esc(nextTrip.tekst)}</p>
+        <div class="trip-browse-head">
+          <span class="glance-eyebrow" style="margin-bottom:0;">Tur ${tripBrowseIndex+1} af ${alleTure.length}</span>
+          <div class="trip-browse-btns">
+            <button type="button" class="trip-browse-btn" id="trip-prev" ${tripBrowseIndex===0?'disabled':''} title="Forrige tur">←</button>
+            <button type="button" class="trip-browse-btn" id="trip-next" ${tripBrowseIndex>=alleTure.length-1?'disabled':''} title="Næste tur">→</button>
+          </div>
+        </div>
+        <p class="glance-title">${esc(visTur.navn)}</p>
+        <p class="glance-detail">${esc(visTur.dato)} · ${esc(visTur.klasse)}</p>
+        <p class="glance-detail">${esc(visTur.tekst)}</p>
       </div>` : `
       <div class="glance-card">
         <span class="glance-eyebrow">Næste tur</span>
-        <p class="glance-detail">Ingen kommende ture registreret lige nu — se fanen Ture for hele listen.</p>
+        <p class="glance-detail">Ingen ture registreret lige nu — se fanen Ture for hele listen.</p>
       </div>`;
 
     const nowLines = [];
@@ -1945,6 +1973,16 @@
         { navn:'Alinea – kristendomskundskab fagportal (1.-9. kl.)', url:'https://kristendomskundskab.fagportal.alinea.dk/', forloeb:[], gratis:'Betalt (Københavns Kommunes skolelicens)', tekst:'Indkøbt fagportal, der dækker Fælles Mål i faget. Kræver login med @undervisning.kk.dk.' },
         { navn:'Alinea – Villeby kristendomskundskab (0.-4. kl.)', url:'https://villeby.alinea.dk/kristendomskundskab', forloeb:[], gratis:'Betalt (Københavns Kommunes skolelicens)', tekst:'Legende træningsunivers til fagets grundbegreber. Kræver login med @undervisning.kk.dk.' }
       ]
+    },
+    {
+      fag:'Historie', farve:'#8A5A3A',
+      items:[
+        { navn:'DR Skole – Historie Mellemtrin', url:'https://www.dr.dk/skole/historie/mellemtrin', forloeb:[], gratis:'Gratis (public service)', tekst:'Gratis forløb til mellemtrinnet, bl.a. om 1. Verdenskrig — kan med fordel skaleres ned til 3. årgang.' },
+        { navn:'HistorieLab – Undervisningsforløb', url:'https://historielab.dk/undervisningsforloeb/', forloeb:[], gratis:'Gratis', tekst:'Landsdækkende videncenter for historieundervisning. Redigerbare lektionsplaner bygget på Fælles Mål 2019 for historie, med fokus på undersøgende arbejde med kilder.' },
+        { navn:'Forstå.dk – Historie', url:'https://xn--forst-qra.dk/historie', forloeb:[], gratis:'Gratis', tekst:'Gratis forløb og materialer til historieundervisningen fra samme organisation, der også laver Forstå-dansk-forløbene.' },
+        { navn:'Arbejdermuseet – Skoletjeneste (indskoling/mellemtrin)', url:'https://www.arbejdermuseet.dk/undervisning/grundskole/mellemtrin/', forloeb:[], gratis:'Gratis skoletilbud', tekst:'Københavnsk museum med levende historieundervisning om børns hverdagsliv før i tiden — eleverne sanser og indlever sig i historien i stedet for kun at læse om den.' },
+        { navn:'Gyldendal – historie fagportal (3.-6. kl.)', url:'https://historie3-6.gyldendal.dk/forloeb', forloeb:[], gratis:'Betalt (Københavns Kommunes skolelicens)', tekst:'Tematiserede undervisningsforløb til netop 3.-6. klasse, bygget på Fælles Mål for historie. Kræver login med @undervisning.kk.dk.' }
+      ]
     }
   ];
 
@@ -2123,15 +2161,19 @@
     return `
       ${renderSecondaryTabsSlot()}
       ${renderLaeringsgenerator()}
-      <p class="section-intro">Simple undervisningsidéer til de fire faste forløb — hver idé er sammenholdt med et af de Fælles Mål, der står listet under Tema-fanen.</p>
       ${sections}
-      <p class="footnote">Idéerne er tænkt som lette at gå til uden meget forberedelse. Brug dem som de er, eller som afsæt til jeres egne variationer.</p>
     `;
   }
 
   function bindEvents(){
     initSkolelivVindue();
     initTrivselRotator();
+
+    // Næste tur — bladre kronologisk gennem alle ture
+    const tripPrevBtn = document.getElementById('trip-prev');
+    const tripNextBtn = document.getElementById('trip-next');
+    if(tripPrevBtn) tripPrevBtn.addEventListener('click', ()=>{ tripBrowseIndex = Math.max(0, tripBrowseIndex-1); render(); });
+    if(tripNextBtn) tripNextBtn.addEventListener('click', ()=>{ tripBrowseIndex = tripBrowseIndex+1; render(); });
 
     // Dansk-fanens fag-pille-vælger (ét tryk skifter kategori, ingen fold-ud nødvendig)
     document.querySelectorAll('.komp-pill').forEach(btn=>{
