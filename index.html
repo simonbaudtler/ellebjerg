@@ -315,6 +315,12 @@
   .idea-card h3{font-size:1.15rem; margin-bottom:6px;}
   .idea-card p{margin:0 0 8px; font-size:0.9rem; line-height:1.5; color:var(--ink);}
   .idea-card .maal-list{margin:0; padding-left:18px; font-size:0.85rem; color:var(--ink-soft); line-height:1.6;}
+  .bornekonv-box{
+    margin-top:14px; padding:12px 14px; border-radius:9px;
+    background:var(--tema-soft); border-left:3px solid var(--tema);
+  }
+  .bornekonv-item{ font-size:0.82rem; color:var(--ink); line-height:1.5; margin:0 0 6px; }
+  .bornekonv-item:last-child{ margin-bottom:0; }
   /* årskalender */
   .cal-legend{display:flex; gap:10px; flex-wrap:wrap; margin:2px 0 24px;}
   .cal-legend .chip{
@@ -856,21 +862,24 @@
       navn:'Rummet',
       keyword:'rummet',
       ingress:'Efterårets naturfaglige forløb om jordkloden og verdensrummet — med planetariebesøg og arbejde med Jordens historie.',
-      fag:['Natur/teknologi','Matematik','Dansk'],
+      fag:['Natur/teknologi','Matematik','Dansk','Historie'],
       maal:[
         'Natur/teknologi – Undersøgelse: eleven kan gennemføre enkle undersøgelser på baggrund af egne forventninger, fx om dag/nat, årstider og Jordens historie.',
         'Natur/teknologi – Modellering: eleven kan anvende modeller med stigende abstraktionsgrad, fx modeller af solsystemet og planetariets fremstilling af rummet.',
         'Natur/teknologi – Kommunikation: eleven kan formidle sin viden om rummet efter besøget i planetariet.',
         'Matematik – Geometri og måling: eleven kan anvende geometriske begreber og måle, fx afstande og målestoksforhold mellem planeterne.',
-        'Dansk – Fremstilling: eleven bruger fagord og skriftlige/mundtlige genrer til at formidle det faglige indhold videre.'
+        'Dansk – Fremstilling: eleven bruger fagord og skriftlige/mundtlige genrer til at formidle det faglige indhold videre.',
+        'Historie – Kronologi og sammenhæng: eleven kan sammenligne, hvordan mennesker gennem tiden har forsøgt at forstå og udforske verdensrummet — fra stjernetegn og myter i oldtiden til nutidens rumfart.'
       ],
-      trin:'Natur/teknologi og dansk er formuleret efter 4. klassetrin, matematik efter 3. klassetrin — så matematikmålet rammer 3. årgang direkte.'
+      boernekonvention:[
+        { art:'Artikel 29', tekst:'Uddannelsen skal hjælpe barnet med at udvikle sin personlighed og sine talenter fuldt ud — og med at forstå og værne om naturen og miljøet. Rummet-forløbet giver netop den undren over verden, konventionen taler om.' }
+      ]
     },
     {
       navn:'Opfinder',
       keyword:'opfinder',
       ingress:'Et langt efterår/vinter-forløb hvor eleverne selv designer, afprøver og videreudvikler opfindelser — koblet til uddannelse og job.',
-      fag:['Natur/teknologi','Håndværk og design','Matematik','Tværgående tema: Innovation og entreprenørskab'],
+      fag:['Natur/teknologi','Håndværk og design','Matematik','Tværgående tema: Innovation og entreprenørskab','Historie'],
       maal:[
         'Natur/teknologi – Undersøgelse: eleven kan gennemføre enkle undersøgelser af, hvordan egne idéer og konstruktioner virker i praksis.',
         'Natur/teknologi – Modellering: eleven bygger og afprøver enkle modeller/prototyper af sine opfindelser.',
@@ -878,36 +887,47 @@
         'Håndværk og design – Design: eleven kan arbejde med enkle designprocesser knyttet til egen produktfremstilling.',
         'Matematik – Geometri og måling: eleven kan anvende geometriske begreber og måle i konstruktionen af sin opfindelse.',
         'Innovation og entreprenørskab (tværgående tema): eleven arbejder med idéudvikling, design og løsning af selvvalgte problemstillinger.',
-        'Kobles til UEA/Uddannelse og job: eleven får indblik i, hvordan opfindelser og erhverv hænger sammen.'
+        'Kobles til UEA/Uddannelse og job: eleven får indblik i, hvordan opfindelser og erhverv hænger sammen.',
+        'Historie – Historiebrug og kildearbejde: eleven undersøger kendte opfindelser og opfindere gennem historien og perspektiverer til, hvordan opfindelser har ændret hverdagen dengang og nu.'
       ],
-      trin:'Håndværk og design er et selvstændigt fag netop fra 3. klassetrin (ét samlet trinforløb 3.-6. klasse). Natur/teknologi er efter 4. klassetrin, matematik efter 3. klassetrin.'
+      boernekonvention:[
+        { art:'Artikel 31', tekst:'Alle børn har ret til hvile, fritid, leg og til at deltage i kulturelle og kreative aktiviteter. At designe, bygge og afprøve egne opfindelser er præcis den slags kreative udfoldelse, artiklen beskytter.' }
+      ]
     },
     {
       navn:'Medie',
       keyword:'medie',
       ingress:'Vinterens forløb om at skabe og forstå medieindhold — fra klassiske dansktimer til digital formidling og de årlige gallafester.',
-      fag:['Dansk','Engelsk','Tværgående tema: It og medier'],
+      fag:['Dansk','Engelsk','Tværgående tema: It og medier','Historie'],
       maal:[
         'Dansk – Fremstilling: eleven kan udtrykke sig i skrift, tale, lyd og billede, fx ved selv at producere medieindhold.',
         'Dansk – Kommunikation: eleven kan forholde sig til og vurdere kommunikation i digitale og analoge medier.',
         'Engelsk – Kultur og samfund: eleven kan finde enkle engelsksprogede kilder og anvende dem i undervisningen, fx i medier eleverne selv bruger.',
-        'It og medier (tværgående tema): eleven arbejder kritisk og kreativt med digitale medier og publicering.'
+        'It og medier (tværgående tema): eleven arbejder kritisk og kreativt med digitale medier og publicering.',
+        'Historie – Kildearbejde: eleven arbejder med kilders oprindelse, brug og formål — samme grundlæggende øvelse som kildekritik af mediers indhold, og perspektiverer til, hvordan medier har udviklet sig over tid.'
       ],
-      trin:'Dansk og engelsk er formuleret efter 4. klassetrin — 3. årgang arbejder på vej mod dem.'
+      boernekonvention:[
+        { art:'Artikel 13', tekst:'Barnet har ret til ytringsfrihed — til selv at søge, modtage og videregive oplysninger og idéer, i tale, skrift, billeder eller andre medier efter eget valg. Det er kernen i, når eleverne selv skal producere medieindhold i dette forløb.' },
+        { art:'Artikel 17', tekst:'Barnet har ret til adgang til information og materiale fra medierne, og staten skal tilskynde medierne til at udbrede indhold, der er værdifuldt for børn. Forløbet arbejder direkte med, hvordan eleverne selv møder og forstår den slags indhold.' }
+      ]
     },
     {
       navn:'Mad',
       keyword:'mad',
       ingress:'Forårets forløb om mad, krop og hverdag. Formelt hører faget madkundskab først til i 5.-6. klasse, så på 3. årgang arbejdes der med mad som tema under natur/teknologi, matematik og dansk.',
-      fag:['Natur/teknologi (Mennesket)','Matematik','Dansk'],
+      fag:['Natur/teknologi (Mennesket)','Matematik','Dansk','Historie'],
       maal:[
         'Natur/teknologi – Undersøgelse: eleven undersøger sammenhænge mellem mad, krop og sundhed i hverdagen.',
         'Natur/teknologi – Mennesket (færdigheds-/vidensområde): eleven har viden om kost og ernæring i et hverdagsperspektiv.',
         'Matematik – Tal og algebra: eleven kan udvikle metoder til beregninger med naturlige tal, fx ved at veje, måle og omregne mængder i en opskrift.',
         'Dansk – Fremstilling: eleven kan læse og selv skrive enkle opskrifter og bruge fagord om mad og køkken.',
-        'Bemærk: det obligatoriske fag madkundskab (med kompetenceområderne mad og sundhed, fødevarebevidsthed, madlavning, måltid og madkultur) starter først i 5.-6. klasse.'
+        'Bemærk: det obligatoriske fag madkundskab (med kompetenceområderne mad og sundhed, fødevarebevidsthed, madlavning, måltid og madkultur) starter først i 5.-6. klasse.',
+        'Historie – Kronologi og sammenhæng: eleven kan sammenligne grundvilkår for menneskers hverdagsliv i forskellige tider, fx hvordan man har spist og lavet mad før i tiden sammenlignet med i dag — netop hverdagsliv er omdrejningspunktet for kompetencemålet på dette klassetrin.'
       ],
-      trin:'Forløbet ligger før madkundskab som fag — det bygger derfor bro fra natur/teknologi, matematik og dansk, ikke fra madkundskabs egne Fælles Mål. Matematikmålet er efter 3. klassetrin og rammer 3. årgang direkte.'
+      boernekonvention:[
+        { art:'Artikel 27', tekst:'Barnet har ret til mad, tøj og et sikkert sted at bo, så det kan udvikle sig bedst muligt. At tale om mad og krop i skolen kobler direkte til denne grundlæggende rettighed.' },
+        { art:'Artikel 24', tekst:'Barnet har ret til sundhed, herunder viden om ernæring — noget forløbet giver eleverne et første, hverdagsnært indblik i.' }
+      ]
     }
   ];
 
@@ -931,14 +951,18 @@
           <p style="font-family:'Space Mono',monospace; font-size:0.72rem; color:var(--tema); margin-bottom:8px;">${esc(periode)}</p>
           <p>${esc(f.ingress)}</p>
           <ul class="maal-list">${f.maal.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>
-          <p class="cal-note" style="margin-top:10px;">${esc(f.trin)}</p>
+          ${f.boernekonvention ? `
+          <div class="bornekonv-box">
+            <span class="glance-eyebrow" style="margin-bottom:6px;">FN's Børnekonvention</span>
+            ${f.boernekonvention.map(b=>`
+              <p class="bornekonv-item"><strong>${esc(b.art)}:</strong> ${esc(b.tekst)}</p>
+            `).join('')}
+          </div>` : ''}
         </div>`;
     }).join('');
     return `
       ${renderSecondaryTabsSlot()}
-      <p class="section-intro">De fire faste forløb fra årskalenderen — <strong>Rummet, Opfinder, Medie</strong> og <strong>Mad</strong> — sammenkørt med Fælles Mål for alle de fag, der er gældende på 3. årgang og som forløbene reelt trækker på: dansk, matematik, engelsk, natur/teknologi og håndværk og design, samt de tværgående temaer. Perioderne er beregnet ud fra jeres kalender.</p>
       <div class="idea-grid">${cards}</div>
-      <p class="footnote">Koblingerne er mit bedste bud på, hvilke kompetenceområder forløbene trækker på — brug dem som udgangspunkt, og tilret dem gerne efter jeres egen tilrettelæggelse. Tjek altid det aktuelle faghæfte på emu.dk.</p>
       ${renderFagNoter()}
     `;
   }
@@ -1203,7 +1227,7 @@
     const tureList = [...state.ture].map(t=>`
       <div class="admin-existing-item">
         <span class="lektie-fag" style="background:${FORLOEB_COLORS[t.forloeb]||'var(--ink-soft)'}">${esc(t.forloeb||'Ikke koblet')}</span>
-        <span>${esc(t.navn)} — ${esc(t.dato)} · ${esc(t.klasse)}</span>
+        <span>${esc(t.navn)} — ${esc(formatDanskDatoVisning(t.dato, t.tid))} · ${esc(t.klasse)}</span>
         <button type="button" class="a-del" data-del="ture" data-id="${t.id}" title="Slet">✕</button>
       </div>`).join('') || '<p class="admin-hint">Ingen ture endnu.</p>';
 
@@ -1238,7 +1262,8 @@
         <div class="admin-existing">${tureList}</div>
         <form class="admin-form" id="admin-tur-form">
           <input type="text" name="navn" placeholder="Turens navn" required>
-          <input type="text" name="dato" placeholder="Dato (fx 12. september 2026)" required>
+          <label>Dato:<input type="date" name="dato" required></label>
+          <input type="text" name="tid" placeholder="Klokkeslæt (valgfri), fx 9-13">
           <input type="text" name="klasse" placeholder="Klasse (fx 3. årgang)" required>
           <select name="forloeb">
             <option value="">Ikke koblet til et forløb</option>
@@ -1296,7 +1321,7 @@
     if(turForm) turForm.addEventListener('submit', e=>{
       e.preventDefault();
       const fd = new FormData(turForm);
-      state.ture.push({ id:uid(), navn:fd.get('navn'), dato:fd.get('dato'), klasse:fd.get('klasse'), forloeb:fd.get('forloeb')||null, tekst:fd.get('tekst')||'' });
+      state.ture.push({ id:uid(), navn:fd.get('navn'), dato:fd.get('dato'), tid:fd.get('tid')||'', klasse:fd.get('klasse'), forloeb:fd.get('forloeb')||null, tekst:fd.get('tekst')||'' });
       queueSave(STORE.ture, state.ture);
       renderAdminModalBody(); render();
       showToast('Tur tilføjet — vises på Ture-fanen og under "Næste tur" på Oversigt ✓');
@@ -1493,7 +1518,7 @@
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <h3 style="margin:0;">${esc(t.navn)}</h3>
             </div>
-            <p style="font-family:'Space Mono',monospace; font-size:0.72rem; color:${farve}; margin:6px 0;">${esc(t.dato)} · ${esc(t.klasse)}</p>
+            <p style="font-family:'Space Mono',monospace; font-size:0.72rem; color:${farve}; margin:6px 0;">${esc(formatDanskDatoVisning(t.dato, t.tid))} · ${esc(t.klasse)}</p>
             <p>${esc(t.tekst)}</p>
           </div>`).join('')
       : '<p class="empty">Ingen ture registreret.</p>';
@@ -1504,14 +1529,30 @@
       </div>`;
   }
 
+  function getKlasserForTur(klasseStr){
+    const s = String(klasseStr).toLowerCase();
+    if(s.includes('årgang')) return ['a','b','c'];
+    const matches = [...s.matchAll(/3\.?\s*([abc])/g)].map(m=>m[1]);
+    return matches.length ? [...new Set(matches)] : [];
+  }
+
   function renderTureTab(){
     const groups = TURE_FORLOEB_META.map(m=>tureSection(m.forloeb, m.farve, state.ture.filter(t=>t.forloeb===m.forloeb))).join('');
     const uden = tureSection('Ikke koblet til et forløb (turkanon m.m.)', '#8A8468', state.ture.filter(t=>!t.forloeb));
+    const klasseFarver = { a:'var(--dansk)', b:'var(--tema)', c:'var(--plum)' };
+    const klasseGrupper = ['a','b','c'].map(k=>tureSection(
+      '3.'+k,
+      klasseFarver[k],
+      state.ture.filter(t=>getKlasserForTur(t.klasse).includes(k))
+    )).join('');
     return `
       ${renderSecondaryTabsSlot()}
       <p class="section-intro">Alle ture for 3. klasse fra årskalenderen, indekseret efter temaforløb. Tilføj eller redigér ture via ❤️-knappen i toppen af siden.</p>
       ${groups}
       ${uden}
+      <h3 class="section-heading" style="margin:30px 0 4px;">Ture pr. klasse</h3>
+      <p class="admin-hint" style="margin-bottom:16px;">Ture for hele årgangen fremgår under alle tre klasser.</p>
+      ${klasseGrupper}
     `;
   }
 
@@ -1534,11 +1575,32 @@
     return CALENDAR_DATA.filter(d=>d.week===today.week && d.wd<5);
   }
   function parseDanishDate(str){
+    const iso = String(str).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if(iso) return new Date(parseInt(iso[1],10), parseInt(iso[2],10)-1, parseInt(iso[3],10));
     const m = String(str).match(/(\d{1,2})\.\s*([a-zæøåA-ZÆØÅ]+)\s*(\d{4})/);
-    if(!m) return null;
-    const month = DA_MONTHS[m[2].toLowerCase()];
-    if(month===undefined) return null;
-    return new Date(parseInt(m[3],10), month, parseInt(m[1],10));
+    if(m){
+      const month = DA_MONTHS[m[2].toLowerCase()];
+      if(month!==undefined) return new Date(parseInt(m[3],10), month, parseInt(m[1],10));
+    }
+    // fallback: dato uden årstal, evt. med klokkeslæt bagefter (fx "28.august 9-13")
+    const m2 = String(str).match(/(\d{1,2})\.?\s*([a-zæøåA-ZÆØÅ]+)/);
+    if(m2){
+      const month = DA_MONTHS[m2[2].toLowerCase()];
+      if(month!==undefined){
+        const year = month>=6 ? 2026 : 2027; // skoleåret 2026/27: aug-dec = 2026, jan-jul = 2027
+        return new Date(year, month, parseInt(m2[1],10));
+      }
+    }
+    return null;
+  }
+  function formatDanskDatoVisning(dato, tid){
+    const iso = String(dato).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    let out = dato;
+    if(iso){
+      const d = new Date(parseInt(iso[1],10), parseInt(iso[2],10)-1, parseInt(iso[3],10));
+      out = d.getDate() + '. ' + MONTH_NAMES[d.getMonth()].toLowerCase() + ' ' + d.getFullYear();
+    }
+    return tid ? `${out}, kl. ${tid}` : out;
   }
   function getNextTrip(){
     const now = new Date(); now.setHours(0,0,0,0);
@@ -1650,7 +1712,7 @@
           </div>
         </div>
         <p class="glance-title">${esc(visTur.navn)}</p>
-        <p class="glance-detail">${esc(visTur.dato)} · ${esc(visTur.klasse)}</p>
+        <p class="glance-detail">${esc(formatDanskDatoVisning(visTur.dato, visTur.tid))} · ${esc(visTur.klasse)}</p>
         <p class="glance-detail">${esc(visTur.tekst)}</p>
       </div>` : `
       <div class="glance-card">
